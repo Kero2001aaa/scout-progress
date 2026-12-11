@@ -53,7 +53,11 @@
   .ck{display:flex;align-items:center;gap:8px;font-size:13px;padding:5px 0;cursor:pointer;min-height:34px}
   .ck input{accent-color:var(--accent);width:18px;height:18px;flex:0 0 auto}
   .ck span.done{text-decoration:line-through;color:var(--muted)}
-  .t-acts{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+  .t-status{display:flex;gap:6px;margin-top:10px}
+  .st{flex:1 1 0;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 4px;
+    font-size:12.5px;font-family:inherit;cursor:pointer;min-height:38px;color:#3c4a5a}
+  .st.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+  .t-acts{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
   .mini{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;font-size:13.5px;
     cursor:pointer;font-family:inherit;min-height:42px;flex:1 1 45%;text-align:center}
   .mini.go{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
@@ -297,6 +301,20 @@
       c.appendChild(box);
     }
 
+    var stRow = mk("div","t-status");
+    (function(){
+      var opts = [["new","جديدة"],["doing","شغالة"],["done","خلصت"]];
+      for(var q=0;q<opts.length;q++){
+        (function(code,label){
+          var b = mk("button","st" + (t.status === code ? " on" : ""), label);
+          b.type = "button";
+          b.onclick = function(ev){ if(ev && ev.stopPropagation) ev.stopPropagation(); setStatus(t.id, code); };
+          stRow.appendChild(b);
+        })(opts[q][0], opts[q][1]);
+      }
+    })();
+    c.appendChild(stRow);
+
     var acts = mk("div","t-acts");
     if(t.status === "doing" || t.status === "done"){
       var b1 = mk("button","mini", t.status === "done" ? "↩ رجّعها شغالة" : "↩ رجّع لجديدة");
@@ -402,6 +420,10 @@
     if(ev.preventDefault) ev.preventDefault();
     drag.ghost.style.top = (ev.clientY - drag.offY) + "px";
     drag.ghost.style.left = drag.left + "px";
+    // تمرير تلقائي لو الإصبع قرب حافة الشاشة (الأعمدة تحت بعض على الموبايل)
+    var H = window.innerHeight || 800;
+    if(ev.clientY > H - 90) window.scrollBy(0, 14);
+    else if(ev.clientY < 90) window.scrollBy(0, -14);
     clearCols();
     var col = colUnder(ev.clientX, ev.clientY);
     if(col) col.className += " drop";
