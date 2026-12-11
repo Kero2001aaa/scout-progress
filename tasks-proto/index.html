@@ -44,8 +44,22 @@
   .ck input{accent-color:var(--accent);width:16px;height:16px}
   .ck span.done{text-decoration:line-through;color:var(--muted)}
   .t-acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
-  .mini{border:1px solid var(--line);background:#fff;border-radius:9px;padding:5px 10px;font-size:12.5px;cursor:pointer;font-family:inherit}
+  .mini{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-size:13.5px;cursor:pointer;
+    font-family:inherit;min-height:40px;flex:1 1 auto;text-align:center}
   .mini:hover{background:#f7f9fb}
+  .mini.go{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+  .mini.del{flex:0 0 auto;color:var(--red);border-color:#f0d5d1}
+  .task{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+  .task.ghost-drag{position:fixed;z-index:99;pointer-events:none;opacity:.92;transform:rotate(-1.5deg);
+    box-shadow:0 14px 34px rgba(0,0,0,.25);width:min(86vw,360px)}
+  .hint{color:var(--muted);font-size:12.5px;margin:0 0 8px}
+  @media(max-width:400px){
+    body{font-size:14.5px}
+    .chip{padding:8px 12px;font-size:13px}
+    .t-title{font-size:14px}
+    main{padding:10px;gap:10px}
+    .task{padding:11px}
+  }
   .rec{font-size:11px;background:#eef0ff;color:#4a3bb3;border-radius:999px;padding:2px 8px}
   .fab{position:fixed;inset-inline-start:16px;inset-block-end:16px;background:var(--accent);color:#fff;border:0;
     border-radius:999px;padding:14px 20px;font-size:15px;font-family:inherit;box-shadow:0 8px 22px rgba(15,111,92,.32);cursor:pointer;z-index:9}
@@ -76,6 +90,7 @@
   </div>
 </header>
 
+<p class="hint" id="hint" style="padding:0 12px">اسحب الكارت بإيدك من خانة لخانة، أو استخدم الأزرار على كل مهمة.</p>
 <main id="board">
   <section class="col" data-status="new">
     <div class="colhead"><b><span class="dot" style="background:var(--new)"></span>جديدة</b><span class="cnt" id="n-new">0</span></div>
@@ -246,16 +261,16 @@
 
     var acts = el("div","t-acts");
     if(t.status !== "new"){
-      var b1 = el("button","mini", t.status==="done" ? "رجّع لشغالة" : "رجّع لجديدة");
+      var b1 = el("button","mini", t.status==="done" ? "↩ رجّعها شغالة" : "↩ رجّع لجديدة");
       b1.type="button"; b1.addEventListener("click", function(e){ e.stopPropagation(); move(t,-1); });
       acts.appendChild(b1);
     }
     if(t.status !== "done"){
-      var b2 = el("button","mini", t.status==="new" ? "ابدأ" : "خلّصها");
+      var b2 = el("button","mini go", t.status==="new" ? "ابدأ الشغل ←" : "خلّصها ✓");
       b2.type="button"; b2.addEventListener("click", function(e){ e.stopPropagation(); move(t,1); });
       acts.appendChild(b2);
     }
-    var del = el("button","mini","حذف");
+    var del = el("button","mini del","حذف");
     del.type="button";
     del.addEventListener("click", function(e){ e.stopPropagation();
       if(confirm("تحذف المهمة: "+t.title+"؟")){ tasks = tasks.filter(function(x){return x.id!==t.id;}); save(); render(); } });
@@ -281,7 +296,76 @@
     });
   }
 
-  // السحب والإفلات
+  // ===== سحب باللمس (Pointer Events) — HTML5 drag مش بيشتغل على التاتش =====
+  var touchDrag = null;
+  function colUnder(x, y){
+    var e = document.elementFromPoint(x, y);
+    while(e && e !== document.body){
+      if(e.classList && e.classList.contains("col")) return e;
+      e = e.parentElement;
+    }
+    return null;
+  }
+  function clearCols(){ Array.prototype.forEach.call(document.querySelectorAll(".col"), function(c){ c.classList.remove("drop"); }); }
+
+  document.addEventListener("pointerdown", function(ev){
+    if(ev.pointerType !== "touch") return;
+    var card = ev.target.closest ? ev.target.closest(".task") : null;
+    if(!card) return;
+    if(ev.target.closest("button, input, label, select, a")) return;
+    var id = Number(card.dataset.id);
+    var startX = ev.clientX, startY = ev.clientY;
+    touchDrag = { id:id, card:card, startX:startX, startY:startY, active:false, clone:null, pid:ev.pointerId };
+  }, {passive:true});
+
+  document.addEventListener("pointermove", function(ev){
+    if(!touchDrag || ev.pointerType !== "touch") return;
+    var dx = Math.abs(ev.clientX - touchDrag.startX), dy = Math.abs(ev.clientY - touchDrag.startY);
+    if(!touchDrag.active){
+      if(dx < 8 && dy < 8) return;
+      touchDrag.active = true;
+      var r = touchDrag.card.getBoundingClientRect();
+      var clone = touchDrag.card.cloneNode(true);
+      clone.classList.add("ghost-drag");
+      clone.style.width = r.width + "px";
+      clone.style.left = (r.left) + "px";
+      clone.style.top = (r.top) + "px";
+      document.body.appendChild(clone);
+      touchDrag.clone = clone;
+      touchDrag.offsetY = ev.clientY - r.top;
+      touchDrag.card.style.opacity = ".35";
+      if(navigator.vibrate) navigator.vibrate(10);
+    }
+    ev.preventDefault();
+    touchDrag.clone.style.top = (ev.clientY - touchDrag.offsetY) + "px";
+    touchDrag.clone.style.left = (touchDrag.card.getBoundingClientRect().left) + "px";
+    clearCols();
+    var col = colUnder(ev.clientX, ev.clientY);
+    if(col) col.classList.add("drop");
+  }, {passive:false});
+
+  function endTouchDrag(ev){
+    if(!touchDrag) return;
+    var d = touchDrag; touchDrag = null;
+    if(!d.active) return;
+    var col = colUnder(ev.clientX, ev.clientY);
+    if(d.clone && d.clone.parentNode) d.clone.parentNode.removeChild(d.clone);
+    d.card.style.opacity = "";
+    clearCols();
+    if(col){
+      var t = tasks.filter(function(x){ return x.id === d.id; })[0];
+      if(t && t.status !== col.dataset.status){ t.status = col.dataset.status; save(); render(); }
+    }
+  }
+  document.addEventListener("pointerup", endTouchDrag);
+  document.addEventListener("pointercancel", function(ev){
+    if(!touchDrag) return;
+    var d = touchDrag; touchDrag = null;
+    if(d.clone && d.clone.parentNode) d.clone.parentNode.removeChild(d.clone);
+    d.card.style.opacity = ""; clearCols();
+  });
+
+  // السحب والإفلات بالماوس
   Array.prototype.forEach.call(document.querySelectorAll(".col"), function(col){
     col.addEventListener("dragover", function(e){ e.preventDefault(); col.classList.add("drop"); });
     col.addEventListener("dragleave", function(){ col.classList.remove("drop"); });
