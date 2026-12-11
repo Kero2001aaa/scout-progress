@@ -70,8 +70,8 @@
   <h1>المهام</h1>
   <p class="sub">نموذج تجريبي — البيانات بتتحفظ على جهازك بس (مفيش سيرفر)</p>
   <div class="chips" id="filters">
-    <button class="chip" data-f="mine" aria-pressed="true">مهامي <span class="n" id="c-mine"></span></button>
-    <button class="chip" data-f="all" aria-pressed="false">الكل <span class="n" id="c-all"></span></button>
+    <button class="chip" data-f="mine" aria-pressed="false">مهامي <span class="n" id="c-mine"></span></button>
+    <button class="chip" data-f="all" aria-pressed="true">الكل <span class="n" id="c-all"></span></button>
     <button class="chip" data-f="late" aria-pressed="false">المتأخرة <span class="n" id="c-late"></span></button>
   </div>
 </header>
@@ -162,6 +162,10 @@
       due:addDays(0), pri:"high", status:"doing", rec:"monthly", checks:[{t:"اتفق مع القاعة",d:true},{t:"ادفع العربون",d:false}] },
     { id:5, title:"جمّع إيصالات القسط التاني", desc:"من ٤٠ فرد", assignee:"أمين الخزنة",
       due:addDays(-1), pri:"high", status:"doing", rec:"", checks:[{t:"راجع الإيصالات",d:false}] },
+    { id:7, title:"جهّز عرض الاجتماع الشهري", desc:"٥ سلايدات عن أنشطة الشهر", assignee:"أنا",
+      due:addDays(1), pri:"mid", status:"new", rec:"", checks:[{t:"اجمع أرقام الحضور",d:true},{t:"اكتب التوصيات",d:false}] },
+    { id:8, title:"اعتمد ميزانية المخيم", desc:"بعد مراجعة العهد", assignee:"أنا",
+      due:addDays(4), pri:"high", status:"doing", rec:"", checks:[{t:"راجع البنود",d:false}] },
     { id:6, title:"جهّز كشف حضور اجتماع الجمعة", assignee:"قائد الكشافة",
       due:addDays(2), pri:"low", status:"new", rec:"weekly", checks:[] }
   ];
@@ -177,7 +181,7 @@
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(tasks)); }catch(e){} }
 
   var tasks = load();
-  var filter = "mine";
+  var filter = "all";
   var nextId = tasks.reduce(function(m,t){ return Math.max(m, t.id||0); },0)+1;
 
   function today(){ return iso(new Date()); }
@@ -242,12 +246,12 @@
 
     var acts = el("div","t-acts");
     if(t.status !== "new"){
-      var b1 = el("button","mini","→ "+(t.status==="done"?"شغالة":"جديدة"));
+      var b1 = el("button","mini", t.status==="done" ? "رجّع لشغالة" : "رجّع لجديدة");
       b1.type="button"; b1.addEventListener("click", function(e){ e.stopPropagation(); move(t,-1); });
       acts.appendChild(b1);
     }
     if(t.status !== "done"){
-      var b2 = el("button","mini",(t.status==="new"?"ابدأ":"خلصت")+" ←");
+      var b2 = el("button","mini", t.status==="new" ? "ابدأ" : "خلّصها");
       b2.type="button"; b2.addEventListener("click", function(e){ e.stopPropagation(); move(t,1); });
       acts.appendChild(b2);
     }
