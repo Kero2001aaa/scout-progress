@@ -60,7 +60,7 @@ h2{font-size:13px;margin:0 0 8px;font-weight:800;color:#141A2E}
   </div>
 
   <div class="card">
-    <h2>مشاكل مفتوحة</h2>
+    <h2 id="probh2">مشاكل مفتوحة</h2>
     <div id="problems"></div>
   </div>
 
@@ -102,12 +102,19 @@ function render(d) {
   }).join('');
 
   const probs = (d.problems || []);
-  document.getElementById('problems').innerHTML = probs.length ? probs.map(p => {
+  const openP = probs.filter(p => p.open !== false);
+  const closedP = probs.filter(p => p.open === false);
+  const probRow = p => {
     const sev = p.severity === 'عالية' ? 'hi' : (p.severity === 'متوسطة' ? 'md' : 'lo');
     return '<div class="prob"><span class="sev ' + sev + '">' + esc(p.severity) + '</span><div style="flex:1">' +
       '<div style="font-weight:600">' + esc(p.text) + '</div>' +
-      '<div class="lbl" style="margin-top:3px">' + (p.blocks ? 'بتمنع بوابة' : 'مش بتمنع بوابة') + ' · ' + (p.open ? 'مفتوحة' : 'مقفولة') + ' — ' + esc(p.state) + '</div></div></div>';
-  }).join('') : '<div class="lbl">مفيش</div>';
+      '<div class="lbl" style="margin-top:3px">' + (p.blocks ? 'بتمنع بوابة' : 'مش بتمنع بوابة') + ' · ' + (p.open === false ? 'مقفولة' : 'مفتوحة') + ' — ' + esc(p.state) + '</div></div></div>';
+  };
+  const h2p = document.getElementById('probh2');
+  if (h2p) h2p.textContent = 'مشاكل مفتوحة' + (openP.length ? ' — ' + openP.length : ' — مفيش');
+  document.getElementById('problems').innerHTML =
+    (openP.length ? openP.map(probRow).join('') : '<div class="lbl">مفيش مشكلة مفتوحة دلوقتي — المقفول متسجل تحت.</div>') +
+    (closedP.length ? '<details style="margin-top:8px"><summary class="lbl" style="cursor:pointer">مشاكل مقفولة (' + closedP.length + ')</summary>' + closedP.map(probRow).join('') + '</details>' : '');
 
   const decs = (d.decisions || []);
   const openD = decs.filter(x => x.open !== false);
