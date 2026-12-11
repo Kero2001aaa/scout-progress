@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المهام — نموذج تجريبي</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#fff; --ink:#16202b; --muted:#6b7a8c; --line:#dde4ec;
+    --accent:#0f6f5c; --accent2:#e8f4f1; --new:#7a5af8; --doing:#0b7ea8; --done:#1c8f4a;
+    --red:#c0392b; --amber:#b9770e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;font-size:15px;line-height:1.5}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:12px 14px;position:sticky;top:0;z-index:5}
+  h1{font-size:17px;margin:0 0 8px;font-weight:700}
+  .sub{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+    padding:7px 14px;font-size:13.5px;cursor:pointer;font-family:inherit}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chip .n{opacity:.75;font-size:12px}
+  main{padding:12px;display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:860px){ main{grid-template-columns:repeat(3,1fr);align-items:start} }
+  .col{background:#eef2f6;border:1px solid var(--line);border-radius:14px;padding:10px;min-height:120px}
+  .col.drop{outline:2px dashed var(--accent);outline-offset:2px;background:var(--accent2)}
+  .colhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .colhead b{font-size:14px}
+  .colhead .cnt{background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12px;color:var(--muted)}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-inline-end:6px}
+  .task{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:9px;cursor:grab}
+  .task.overdue{border-inline-start:4px solid var(--red)}
+  .t-top{display:flex;justify-content:space-between;gap:8px;align-items:start}
+  .t-title{font-weight:700;font-size:14.5px}
+  .pri{font-size:11px;border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .pri.high{background:#fdecea;color:#a12a1d}
+  .pri.mid{background:#fdf3e0;color:#8a5b06}
+  .pri.low{background:#eaf3ff;color:#1f5fa8}
+  .t-meta{color:var(--muted);font-size:12.5px;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
+  .t-desc{color:#3c4a5a;font-size:13px;margin-top:6px}
+  .t-check{margin-top:8px;border-top:1px dashed var(--line);padding-top:7px}
+  .ck{display:flex;align-items:center;gap:7px;font-size:13px;padding:3px 0;cursor:pointer}
+  .ck input{accent-color:var(--accent);width:16px;height:16px}
+  .ck span.done{text-decoration:line-through;color:var(--muted)}
+  .t-acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+  .mini{border:1px solid var(--line);background:#fff;border-radius:9px;padding:5px 10px;font-size:12.5px;cursor:pointer;font-family:inherit}
+  .mini:hover{background:#f7f9fb}
+  .rec{font-size:11px;background:#eef0ff;color:#4a3bb3;border-radius:999px;padding:2px 8px}
+  .fab{position:fixed;inset-inline-start:16px;inset-block-end:16px;background:var(--accent);color:#fff;border:0;
+    border-radius:999px;padding:14px 20px;font-size:15px;font-family:inherit;box-shadow:0 8px 22px rgba(15,111,92,.32);cursor:pointer;z-index:9}
+  dialog{border:0;border-radius:16px;padding:0;width:min(520px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  dialog::backdrop{background:rgba(12,20,28,.45)}
+  form{padding:16px}
+  form h2{margin:0 0 12px;font-size:16px}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:9px 0 4px}
+  input[type=text],input[type=date],textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;
+    padding:9px 10px;font-family:inherit;font-size:14px;background:#fff;color:var(--ink)}
+  textarea{min-height:58px;resize:vertical}
+  .row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+  .formacts{display:flex;gap:8px;justify-content:flex-start;margin-top:14px}
+  .primary{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-family:inherit;font-size:14px;cursor:pointer}
+  .ghost{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-family:inherit;font-size:14px;cursor:pointer}
+  .empty{color:var(--muted);font-size:13px;text-align:center;padding:14px 6px}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:14px 12px 70px}
+</style>
+</head>
+<body>
+<header>
+  <h1>المهام</h1>
+  <p class="sub">نموذج تجريبي — البيانات بتتحفظ على جهازك بس (مفيش سيرفر)</p>
+  <div class="chips" id="filters">
+    <button class="chip" data-f="mine" aria-pressed="true">مهامي <span class="n" id="c-mine"></span></button>
+    <button class="chip" data-f="all" aria-pressed="false">الكل <span class="n" id="c-all"></span></button>
+    <button class="chip" data-f="late" aria-pressed="false">المتأخرة <span class="n" id="c-late"></span></button>
+  </div>
+</header>
+
+<main id="board">
+  <section class="col" data-status="new">
+    <div class="colhead"><b><span class="dot" style="background:var(--new)"></span>جديدة</b><span class="cnt" id="n-new">0</span></div>
+    <div class="list" id="list-new"></div>
+  </section>
+  <section class="col" data-status="doing">
+    <div class="colhead"><b><span class="dot" style="background:var(--doing)"></span>شغالة</b><span class="cnt" id="n-doing">0</span></div>
+    <div class="list" id="list-doing"></div>
+  </section>
+  <section class="col" data-status="done">
+    <div class="colhead"><b><span class="dot" style="background:var(--done)"></span>خلصت</b><span class="cnt" id="n-done">0</span></div>
+    <div class="list" id="list-done"></div>
+  </section>
+</main>
+
+<button class="fab" id="addBtn">+ مهمة جديدة</button>
+<footer>اسحب الكارت من خانة لخانة، أو استخدم الأزرار. اضغط على أي مهمة تفتح بنودها.</footer>
+
+<dialog id="dlg">
+  <form method="dialog" id="form">
+    <h2 id="dlgTitle">مهمة جديدة</h2>
+    <label for="f-title">العنوان</label>
+    <input type="text" id="f-title" required maxlength="90" placeholder="مثال: جهّز أتوبيس المخيم">
+    <label for="f-desc">الوصف</label>
+    <textarea id="f-desc" maxlength="400" placeholder="تفاصيل قصيرة"></textarea>
+    <div class="row">
+      <div>
+        <label for="f-assignee">المسؤول</label>
+        <select id="f-assignee"></select>
+      </div>
+      <div>
+        <label for="f-due">الموعد</label>
+        <input type="date" id="f-due">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="f-pri">الأولوية</label>
+        <select id="f-pri">
+          <option value="high">عالية</option>
+          <option value="mid" selected>متوسطة</option>
+          <option value="low">منخفضة</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-rec">التكرار</label>
+        <select id="f-rec">
+          <option value="">مرة واحدة</option>
+          <option value="weekly">كل أسبوع</option>
+          <option value="monthly">كل شهر</option>
+        </select>
+      </div>
+    </div>
+    <label for="f-checks">بنود المهمة (كل بند في سطر)</label>
+    <textarea id="f-checks" placeholder="احجز الأتوبيس&#10;حدد عدد المقاعد&#10;أكد مع السواق"></textarea>
+    <div class="formacts">
+      <button class="primary" value="save" id="saveBtn">حفظ</button>
+      <button class="ghost" value="cancel" type="button" id="cancelBtn">إلغاء</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "scout_tasks_proto_v1";
+  var ME = "أنا";
+  var PEOPLE = ["أنا", "محمد عبد المسيح", "سارة فهمي", "مينا رأفت", "أمين المخزن", "أمين الخزنة", "قائد الكشافة", "قائد المتقدم"];
+  var LABEL = { new:"جديدة", doing:"شغالة", done:"خلصت" };
+  var PRI = { high:"عالية", mid:"متوسطة", low:"منخفضة" };
+  var REC = { "":"مرة واحدة", weekly:"كل أسبوع", monthly:"كل شهر" };
+
+  function iso(d){ return d.toISOString().slice(0,10); }
+  function addDays(n){ var d=new Date(); d.setDate(d.getDate()+n); return iso(d); }
+
+  var seed = [
+    { id:1, title:"جهّز أتوبيس المخيم", desc:"أتوبيس ٥٠ مقعد من الكنيسة الساعة ٧ص", assignee:"أمين المخزن",
+      due:addDays(3), pri:"high", status:"new", rec:"", checks:[{t:"احجز الأتوبيس",d:false},{t:"حدد عدد المقاعد",d:true},{t:"أكد مع السواق",d:false}] },
+    { id:2, title:"راجع قايمة المتأخرين في الاشتراك", desc:"٢٥ فرد لسه ما سددوش", assignee:"أمين الخزنة",
+      due:addDays(6), pri:"mid", status:"new", rec:"monthly", checks:[{t:"اطبع الكشف",d:false},{t:"كلّم أول ١٠",d:false}] },
+    { id:3, title:"اطبع كروت الأعضاء", desc:"١٢٠ كارت للقطاع", assignee:"سارة فهمي",
+      due:addDays(-2), pri:"mid", status:"done", rec:"", checks:[{t:"جهّز التصميم",d:true},{t:"راجع الأسماء",d:true}] },
+    { id:4, title:"احجز قاعة الاجتماع الشهري", desc:"", assignee:"محمد عبد المسيح",
+      due:addDays(0), pri:"high", status:"doing", rec:"monthly", checks:[{t:"اتفق مع القاعة",d:true},{t:"ادفع العربون",d:false}] },
+    { id:5, title:"جمّع إيصالات القسط التاني", desc:"من ٤٠ فرد", assignee:"أمين الخزنة",
+      due:addDays(-1), pri:"high", status:"doing", rec:"", checks:[{t:"راجع الإيصالات",d:false}] },
+    { id:6, title:"جهّز كشف حضور اجتماع الجمعة", assignee:"قائد الكشافة",
+      due:addDays(2), pri:"low", status:"new", rec:"weekly", checks:[] }
+  ];
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return seed.slice();
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : seed.slice();
+    }catch(e){ return seed.slice(); }
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(tasks)); }catch(e){} }
+
+  var tasks = load();
+  var filter = "mine";
+  var nextId = tasks.reduce(function(m,t){ return Math.max(m, t.id||0); },0)+1;
+
+  function today(){ return iso(new Date()); }
+  function isLate(t){ return t.status !== "done" && t.due && t.due < today(); }
+  function mineOk(t){ return t.assignee === ME || t.assignee === "أنا"; }
+  function visible(t){
+    if(filter === "all") return true;
+    if(filter === "late") return isLate(t);
+    return mineOk(t) || t.status === "doing";
+  }
+
+  function el(tag, cls, txt){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(txt != null) e.textContent = txt;
+    return e;
+  }
+
+  function move(t, dir){
+    var order = ["new","doing","done"];
+    var i = order.indexOf(t.status);
+    var j = Math.min(order.length-1, Math.max(0, i+dir));
+    t.status = order[j];
+    save(); render();
+  }
+
+  function card(t){
+    var c = el("div","task"+(isLate(t)?" overdue":""));
+    c.draggable = true;
+    c.dataset.id = t.id;
+    c.addEventListener("dragstart", function(e){ e.dataTransfer.setData("text/plain", String(t.id)); });
+
+    var top = el("div","t-top");
+    top.appendChild(el("div","t-title", t.title));
+    top.appendChild(el("span","pri "+t.pri, PRI[t.pri]||"متوسطة"));
+    c.appendChild(top);
+
+    if(t.desc) c.appendChild(el("div","t-desc", t.desc));
+
+    var meta = el("div","t-meta");
+    meta.appendChild(el("span",null,"المسؤول: "+(t.assignee||"—")));
+    if(t.due) meta.appendChild(el("span",null,(isLate(t)?"متأخرة · ":"")+"الموعد: "+t.due));
+    if(t.rec) meta.appendChild(el("span","rec", REC[t.rec]||t.rec));
+    c.appendChild(meta);
+
+    if(t.checks && t.checks.length){
+      var box = el("div","t-check");
+      var doneN = t.checks.filter(function(x){return x.d;}).length;
+      box.appendChild(el("div","t-meta","بنود: "+doneN+" / "+t.checks.length));
+      t.checks.forEach(function(ch, idx){
+        var lab = el("label","ck");
+        var cb = document.createElement("input");
+        cb.type = "checkbox"; cb.checked = !!ch.d;
+        cb.addEventListener("change", function(){ t.checks[idx].d = cb.checked; save(); render(); });
+        lab.appendChild(cb);
+        var s = el("span", ch.d?"done":null, ch.t);
+        lab.appendChild(s);
+        box.appendChild(lab);
+      });
+      c.appendChild(box);
+    }
+
+    var acts = el("div","t-acts");
+    if(t.status !== "new"){
+      var b1 = el("button","mini","→ "+(t.status==="done"?"شغالة":"جديدة"));
+      b1.type="button"; b1.addEventListener("click", function(e){ e.stopPropagation(); move(t,-1); });
+      acts.appendChild(b1);
+    }
+    if(t.status !== "done"){
+      var b2 = el("button","mini",(t.status==="new"?"ابدأ":"خلصت")+" ←");
+      b2.type="button"; b2.addEventListener("click", function(e){ e.stopPropagation(); move(t,1); });
+      acts.appendChild(b2);
+    }
+    var del = el("button","mini","حذف");
+    del.type="button";
+    del.addEventListener("click", function(e){ e.stopPropagation();
+      if(confirm("تحذف المهمة: "+t.title+"؟")){ tasks = tasks.filter(function(x){return x.id!==t.id;}); save(); render(); } });
+    acts.appendChild(del);
+    c.appendChild(acts);
+    return c;
+  }
+
+  function render(){
+    ["new","doing","done"].forEach(function(st){
+      var host = document.getElementById("list-"+st);
+      host.innerHTML = "";
+      var rows = tasks.filter(function(t){ return t.status===st && visible(t); });
+      document.getElementById("n-"+st).textContent = rows.length;
+      if(!rows.length) host.appendChild(el("div","empty","مفيش مهام هنا"));
+      rows.forEach(function(t){ host.appendChild(card(t)); });
+    });
+    document.getElementById("c-all").textContent = tasks.length;
+    document.getElementById("c-mine").textContent = tasks.filter(mineOk).length;
+    document.getElementById("c-late").textContent = tasks.filter(isLate).length;
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(ch){
+      ch.setAttribute("aria-pressed", String(ch.dataset.f === filter));
+    });
+  }
+
+  // السحب والإفلات
+  Array.prototype.forEach.call(document.querySelectorAll(".col"), function(col){
+    col.addEventListener("dragover", function(e){ e.preventDefault(); col.classList.add("drop"); });
+    col.addEventListener("dragleave", function(){ col.classList.remove("drop"); });
+    col.addEventListener("drop", function(e){
+      e.preventDefault(); col.classList.remove("drop");
+      var id = Number(e.dataTransfer.getData("text/plain"));
+      var t = tasks.filter(function(x){ return x.id===id; })[0];
+      if(t){ t.status = col.dataset.status; save(); render(); }
+    });
+  });
+
+  // الفلاتر
+  document.getElementById("filters").addEventListener("click", function(e){
+    var b = e.target.closest(".chip"); if(!b) return;
+    filter = b.dataset.f; render();
+  });
+
+  // إضافة مهمة
+  var dlg = document.getElementById("dlg");
+  var sel = document.getElementById("f-assignee");
+  PEOPLE.forEach(function(p){
+    var o = document.createElement("option"); o.value=p; o.textContent=p; sel.appendChild(o);
+  });
+  document.getElementById("addBtn").addEventListener("click", function(){
+    document.getElementById("form").reset();
+    sel.value = ME;
+    document.getElementById("f-due").value = addDays(3);
+    document.getElementById("dlgTitle").textContent = "مهمة جديدة";
+    dlg.showModal();
+  });
+  document.getElementById("cancelBtn").addEventListener("click", function(){ dlg.close(); });
+  document.getElementById("saveBtn").addEventListener("click", function(ev){
+    ev.preventDefault();
+    var title = document.getElementById("f-title").value.trim();
+    if(!title){ document.getElementById("f-title").focus(); return; }
+    var checks = document.getElementById("f-checks").value.split("\n")
+      .map(function(s){return s.trim();}).filter(Boolean)
+      .map(function(s){ return {t:s, d:false}; });
+    tasks.push({
+      id: nextId++,
+      title: title,
+      desc: document.getElementById("f-desc").value.trim(),
+      assignee: sel.value,
+      due: document.getElementById("f-due").value || "",
+      pri: document.getElementById("f-pri").value,
+      status: "new",
+      rec: document.getElementById("f-rec").value,
+      checks: checks
+    });
+    save(); dlg.close(); render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
