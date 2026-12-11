@@ -302,7 +302,7 @@
       var box = mk("div","t-check");
       var doneN = 0;
       for(var k=0;k<t.checks.length;k++){ if(t.checks[k].d) doneN++; }
-      box.appendChild(mk("div","t-meta","بنود: " + doneN + " / " + t.checks.length));
+      box.appendChild(mk("div","t-meta","بنود: " + doneN + " من " + t.checks.length));
       for(var j=0;j<t.checks.length;j++){
         (function(idx){
           var lab = mk("label","ck");
