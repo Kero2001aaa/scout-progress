@@ -25,12 +25,23 @@
     padding:8px 13px;font-size:13px;cursor:pointer;font-family:inherit;min-height:38px}
   .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
   .chip .n{opacity:.8;font-size:12px}
+  .tabs{display:flex;gap:6px;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:4}
+  .tab{flex:1 1 0;border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 6px;
+    font-size:13.5px;font-family:inherit;cursor:pointer;min-height:46px;color:#3c4a5a}
+  .tab .n{display:inline-block;background:#eef2f6;border-radius:999px;padding:0 7px;margin-inline-start:5px;font-size:12px;color:var(--muted)}
+  .tab.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+  .tab.on .n{background:rgba(255,255,255,.25);color:#fff}
   main{padding:0 12px 30px;display:block}
   .col{background:#eef2f6;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:12px;min-height:90px}
   .col.drop{outline:2px dashed var(--accent);outline-offset:2px;background:var(--accent2)}
+  /* موبايل: تاب واحد ظاهر بس */
+  .col{display:none}
+  .col.active{display:block}
   @media(min-width:900px){
+    .tabs{display:none}
     main{display:flex;gap:12px;align-items:flex-start}
-    .col{flex:1 1 0;min-width:0;margin-bottom:0}
+    .col{display:block;flex:1 1 0;min-width:0;margin-bottom:0}
   }
   .colhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
   .colhead b{font-size:14px}
@@ -61,7 +72,8 @@
   .mini{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;font-size:13.5px;
     cursor:pointer;font-family:inherit;min-height:42px;flex:1 1 45%;text-align:center}
   .mini.go{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
-  .mini.del{flex:0 0 auto;color:var(--red);border-color:#f0d5d1;padding:10px 14px}
+  .mini.del{flex:0 0 auto;color:#9aa7b4;border-color:#e7ecf2;background:#fbfcfd;padding:8px 12px;font-size:12.5px;min-height:34px}
+  .mini.del:hover{color:var(--red);border-color:#f0d5d1}
   .rec{font-size:11px;background:#eef0ff;color:#4a3bb3;border-radius:999px;padding:2px 8px}
   .fab{display:block;width:100%;margin-top:10px;background:var(--accent);color:#fff;border:0;
     border-radius:12px;padding:13px 18px;font-size:15px;font-family:inherit;cursor:pointer;min-height:48px}
@@ -98,7 +110,12 @@
   <button type="button" class="fab" id="addBtn">+ مهمة جديدة</button>
 </header>
 <div id="err"></div>
-<p class="hint">اسحب الكارت بإيدك من خانة لخانة — أو اضغط الأزرار اللي على كل مهمة.</p>
+<p class="hint">دوس على الشريحة اللي عايز تنقل المهمة لها (أو اسحب الكارت بإيدك).</p>
+<nav class="tabs" id="tabs">
+  <button type="button" class="tab on" data-tab="new">جديدة <span class="n" id="t-new">0</span></button>
+  <button type="button" class="tab" data-tab="doing">شغالة <span class="n" id="t-doing">0</span></button>
+  <button type="button" class="tab" data-tab="done">خلصت <span class="n" id="t-done">0</span></button>
+</nav>
 
 <main id="board">
   <section class="col" data-status="new">
@@ -223,6 +240,7 @@
   }catch(e){ tasks = seed(); }
 
   var filter = "all";
+  var activeTab = "new";
   var nextId = 1;
   for(var i=0;i<tasks.length;i++){ if(tasks[i].id >= nextId) nextId = tasks[i].id + 1; }
 
@@ -315,21 +333,7 @@
     c.appendChild(stRow);
 
     var acts = mk("div","t-acts");
-    if(t.status === "doing" || t.status === "done"){
-      var b1 = mk("button","mini", t.status === "done" ? "↩ رجّعها شغالة" : "↩ رجّع لجديدة");
-      b1.type = "button";
-      b1.onclick = function(ev){ if(ev && ev.stopPropagation) ev.stopPropagation();
-        setStatus(t.id, t.status === "done" ? "doing" : "new"); };
-      acts.appendChild(b1);
-    }
-    if(t.status === "new" || t.status === "doing"){
-      var b2 = mk("button","mini go", t.status === "new" ? "ابدأ الشغل ←" : "خلّصها ✓");
-      b2.type = "button";
-      b2.onclick = function(ev){ if(ev && ev.stopPropagation) ev.stopPropagation();
-        setStatus(t.id, t.status === "new" ? "doing" : "done"); };
-      acts.appendChild(b2);
-    }
-    var del = mk("button","mini del","حذف");
+    var del = mk("button","mini del","حذف المهمة");
     del.type = "button";
     del.onclick = function(ev){
       if(ev && ev.stopPropagation) ev.stopPropagation();
@@ -342,6 +346,18 @@
     acts.appendChild(del);
     c.appendChild(acts);
     return c;
+  }
+
+  function setTab(st){
+    activeTab = st;
+    var cols = document.querySelectorAll(".col");
+    for(var i=0;i<cols.length;i++){
+      cols[i].className = cols[i].className.replace(/\s*active/g, "") + (cols[i].getAttribute("data-status") === st ? " active" : "");
+    }
+    var tabs = document.querySelectorAll(".tab");
+    for(var j=0;j<tabs.length;j++){
+      tabs[j].className = "tab" + (tabs[j].getAttribute("data-tab") === st ? " on" : "");
+    }
   }
 
   function render(){
@@ -361,6 +377,9 @@
     document.getElementById("c-all").textContent = String(all);
     document.getElementById("c-mine").textContent = String(mine);
     document.getElementById("c-late").textContent = String(late);
+    document.getElementById("t-new").textContent = document.getElementById("n-new").textContent;
+    document.getElementById("t-doing").textContent = document.getElementById("n-doing").textContent;
+    document.getElementById("t-done").textContent = document.getElementById("n-done").textContent;
     var chips = document.querySelectorAll(".chip");
     for(var c=0;c<chips.length;c++){
       chips[c].setAttribute("aria-pressed", chips[c].getAttribute("data-f") === filter ? "true" : "false");
@@ -516,6 +535,12 @@
     render();
   };
 
+  document.getElementById("tabs").onclick = function(ev){
+    var b = up(ev.target, "tab");
+    if(b) setTab(b.getAttribute("data-tab"));
+  };
+
+  setTab("new");
   render();
   // علامة للفحص الآلي إن الصفحة اشتغلت
   document.body.setAttribute("data-ready","1");
