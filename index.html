@@ -65,7 +65,7 @@ h2{font-size:13px;margin:0 0 8px;font-weight:800;color:#141A2E}
   </div>
 
   <div class="card">
-    <h2>مستني قرار</h2>
+    <h2 id="dech2">مستني قرارك</h2>
     <div id="decisions"></div>
   </div>
 
@@ -110,10 +110,15 @@ function render(d) {
   }).join('') : '<div class="lbl">مفيش</div>';
 
   const decs = (d.decisions || []);
-  document.getElementById('decisions').innerHTML = decs.length ? decs.map(x =>
-    '<div class="prob"><span class="sev lo">' + esc(x.id) + '</span><div style="flex:1">' +
-    '<div>' + esc(x.text) + '</div><div class="lbl" style="margin-top:3px">' + esc(x.state) + '</div></div></div>').join('')
-    : '<div class="lbl">مفيش</div>';
+  const openD = decs.filter(x => x.open !== false);
+  const closedD = decs.filter(x => x.open === false);
+  const decRow = x => '<div class="prob"><span class="sev lo">' + esc(x.id) + '</span><div style="flex:1">' +
+    '<div>' + esc(x.text) + '</div><div class="lbl" style="margin-top:3px">' + esc(x.state) + '</div></div></div>';
+  const h2d = document.getElementById('dech2');
+  if (h2d) h2d.textContent = 'مستني قرارك' + (openD.length ? ' — ' + openD.length : ' — مفيش');
+  document.getElementById('decisions').innerHTML =
+    (openD.length ? openD.map(decRow).join('') : '<div class="lbl">مفيش قرار مستني منك دلوقتي — كل القرارات اللي كانت مفتوحة اتحلت ومتسجلة تحت.</div>') +
+    (closedD.length ? '<details style="margin-top:8px"><summary class="lbl" style="cursor:pointer">قرارات مقفولة (' + closedD.length + ')</summary>' + closedD.map(decRow).join('') + '</details>' : '');
 
   const t = new Date(d.updated_at);
   document.getElementById('upd').textContent = isNaN(t) ? d.updated_at : t.toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' });
