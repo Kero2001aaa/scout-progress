@@ -45,6 +45,10 @@ h2{font-size:13px;margin:0 0 8px;font-weight:800;color:#141A2E}
   <div class="sub">صفحة حية — بتتحدث لوحدها من غير ما تعمل تحديث</div>
 </header>
 <div class="wrap">
+  <div class="row" style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
+    <button id="refresh" style="flex:1;padding:11px 14px;border-radius:12px;border:0;background:#1E3A8A;color:#fff;font-size:15px;font-weight:700;font-family:inherit">تحديث</button>
+    <span id="rmsg" class="lbl" style="min-width:0"></span>
+  </div>
   <div class="card">
     <div class="lbl">نسبة الإنجاز الإجمالية</div>
     <div class="pct" id="pct">—</div>
@@ -136,6 +140,31 @@ function load() {
     .then(r => r.json()).then(render)
     .catch(() => { document.getElementById('upd').textContent = 'مش قادر يجيب البيانات'; });
 }
+
+/* زرار التحديث: بيطلب النسخة الجديدة ويكتب وقتها، ولو فشل بيقول على الصفحة بدل ما يسيبه يبان قديم */
+(function () {
+  const b = document.getElementById('refresh');
+  const m = document.getElementById('rmsg');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    if (b.disabled) return;
+    b.disabled = true;
+    b.textContent = 'بيتحدّث…';
+    m.textContent = '';
+    const startedAt = Date.now();
+    fetch('progress.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) {
+        render(d);
+        const t = new Date(d.updated_at);
+        m.textContent = 'اتحدث في ' + (isNaN(t) ? '' : t.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })) + ' (' + Math.round((Date.now() - startedAt) / 100) / 10 + 'ث)';
+      })
+      .catch(function (e) {
+        m.textContent = 'التحديث فشل: ' + (e && e.message ? e.message : 'مشكلة في الاتصال') + ' — البيانات اللي فوق من آخر تحديث ناجح';
+      })
+      .then(function () { b.disabled = false; b.textContent = 'تحديث'; });
+  });
+})();
 load();
 setInterval(load, 60000);
 </script>
