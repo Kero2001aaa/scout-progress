@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظام التصميم — برنامج مجموعة أڤا شنودة الكشفية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --brand:#16237C; --brand-soft:#EEF0FC; --gold:#C8891B; --gold-soft:#FBF3E2;
+ --ink:#12141C; --muted:#6E7488; --bg:#F4F5F9; --card:#fff; --line:#E7E9F1;
+ --ok:#0E7A57; --ok-soft:#E7F5EF; --bad:#B42318; --bad-soft:#FDECEA; --warn:#8A5A00; --warn-soft:#FDF3DC;
+ --r:16px; --r-sm:11px; --sh:0 1px 2px rgba(18,20,28,.06), 0 8px 24px rgba(18,20,28,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Kufi Arabic",system-ui,Tahoma,Arial,sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 64px}
+header.top{background:var(--brand);color:#fff;padding:18px 16px;position:sticky;top:0;z-index:5}
+header.top h1{margin:0;font-size:18px;font-weight:700}
+header.top p{margin:2px 0 0;font-size:12px;opacity:.85}
+h2{font-size:22px;font-weight:700;margin:32px 0 4px}
+h2 span{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
+h3{font-size:16px;font-weight:600;margin:20px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh);margin-top:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sw{flex:1 1 132px;min-width:132px;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;background:#fff}
+.sw .c{height:56px}
+.sw .t{padding:6px 8px;font-size:12px;color:var(--muted)}
+.sw .t b{display:block;color:var(--ink);font-size:13px}
+.btn{appearance:none;border:1px solid transparent;border-radius:var(--r-sm);min-height:44px;padding:0 18px;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.secondary{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn.danger{background:var(--bad);color:#fff}
+.btn.ghost{background:transparent;color:var(--brand)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.loading{position:relative;color:transparent}
+.btn.loading:after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+label.f{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+.inp{width:100%;min-height:44px;border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;font:inherit;background:#fff;color:var(--ink)}
+.inp:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
+.inp.err{border-color:var(--bad)}
+.errmsg{color:var(--bad);font-size:12px;margin-top:4px}
+.inp[disabled]{background:#F7F8FB;color:var(--muted)}
+.locked{display:flex;align-items:center;gap:6px;background:#F7F8FB;border:1px dashed var(--line);border-radius:var(--r-sm);padding:10px 12px;font-size:13px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.bad{background:var(--bad-soft);color:var(--bad)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.chip.neutral{background:var(--brand-soft);color:var(--brand)}
+.chip.gold{background:var(--gold-soft);color:var(--gold)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{background:#FAFBFD;font-size:12px;color:var(--muted);font-weight:600;position:sticky;top:0}
+tbody tr:nth-child(even){background:#FCFCFE}
+tbody tr.sel{background:var(--brand-soft)}
+tbody tr.del td{color:var(--muted);text-decoration:line-through}
+td.num{font-variant-numeric:tabular-nums}
+.stat{display:flex;gap:12px;flex-wrap:wrap}
+.stat .k{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--sh)}
+.stat .k b{display:block;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.stat .k span{font-size:12px;color:var(--muted)}
+.stat .k.warnk{border-color:#F0DDB6;background:var(--warn-soft)}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-top:8px}
+.tabs button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:12px 14px;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:700}
+.filterbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.filterbar .btn{min-height:40px}
+.badge-count{background:var(--brand);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px;margin-inline-start:6px}
+.sheet{border:1px solid var(--line);border-radius:var(--r);background:#fff;box-shadow:var(--sh);padding:16px;margin-top:12px}
+.sheet .hd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sheet .hd b{font-size:16px}
+.toast{display:flex;align-items:center;gap:8px;border-radius:var(--r-sm);padding:12px 14px;font-size:14px;font-weight:600;margin-top:10px}
+.toast.ok{background:var(--ok-soft);color:var(--ok)}
+.toast.bad{background:var(--bad-soft);color:var(--bad)}
+.toast.info{background:var(--brand-soft);color:var(--brand)}
+.empty{text-align:center;padding:32px 16px;color:var(--muted);font-size:14px}
+.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.sk{background:linear-gradient(90deg,#EEF0F5 25%,#F7F8FB 37%,#EEF0F5 63%);background-size:400% 100%;animation:sh 1.2s infinite;border-radius:8px;height:14px;margin:8px 0}
+@keyframes sh{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.type p{margin:4px 0}
+.scale{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.scale i{background:var(--brand-soft);color:var(--brand);border-radius:6px;padding:2px 8px;font-style:normal;font-size:12px}
+.sp{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+.sp i{display:block;height:20px;background:var(--brand);border-radius:3px;opacity:.8}
+.note{background:var(--gold-soft);border:1px solid #EFDFC0;border-radius:var(--r-sm);padding:12px;font-size:13px;color:#6B4A0E;margin-top:12px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>نظام التصميم — برنامج مجموعة أڤا شنودة الكشفية</h1>
+  <p>مرجع واحد لكل شاشة · موبايل أولًا · عربي RTL</p>
+</header>
+<div class="wrap">
+
+<h2>١. الألوان<span>نفس هوية البرنامج الحالية — أي شاشة جديدة تبان امتداد للقديمة</span></h2>
+<div class="row">
+  <div class="sw"><div class="c" style="background:#16237C"></div><div class="t"><b>أساسي</b>#16237C</div></div>
+  <div class="sw"><div class="c" style="background:#EEF0FC"></div><div class="t"><b>أساسي هادي</b>#EEF0FC</div></div>
+  <div class="sw"><div class="c" style="background:#C8891B"></div><div class="t"><b>ذهبي</b>#C8891B</div></div>
+  <div class="sw"><div class="c" style="background:#0E7A57"></div><div class="t"><b>نجاح</b>#0E7A57</div></div>
+  <div class="sw"><div class="c" style="background:#B42318"></div><div class="t"><b>خطأ</b>#B42318</div></div>
+  <div class="sw"><div class="c" style="background:#8A5A00"></div><div class="t"><b>تحذير</b>#8A5A00</div></div>
+  <div class="sw"><div class="c" style="background:#12141C"></div><div class="t"><b>نص</b>#12141C</div></div>
+  <div class="sw"><div class="c" style="background:#6E7488"></div><div class="t"><b>نص ثانوي</b>#6E7488</div></div>
+</div>
+
+<h2>٢. الخطوط والمسافات<span>سلم واحد للأحجام ومسافات من مضاعفات ٤</span></h2>
+<div class="card type">
+  <p style="font-size:28px;font-weight:700">عنوان شاشة · ٢٨</p>
+  <p style="font-size:22px;font-weight:700">عنوان قسم · ٢٢</p>
+  <p style="font-size:18px;font-weight:600">عنوان كارت · ١٨</p>
+  <p style="font-size:16px">متن عادي · ١٦ — ده الحجم الافتراضي على الموبايل.</p>
+  <p style="font-size:14px;color:#6E7488">نص ثانوي · ١٤</p>
+  <p style="font-size:12px;color:#6E7488">تسمية · ١٢ (أصغر حجم مسموح)</p>
+  <div class="scale" style="margin-top:12px"><i>12</i><i>14</i><i>16</i><i>18</i><i>22</i><i>28</i><i>34</i></div>
+  <div class="sp" style="margin-top:14px"><i style="width:4px"></i><i style="width:8px"></i><i style="width:12px"></i><i style="width:16px"></i><i style="width:24px"></i><i style="width:32px"></i><i style="width:48px"></i> مسافات ٤ · ٨ · ١٢ · ١٦ · ٢٤ · ٣٢ · ٤٨</div>
+</div>
+
+<h2>٣. الأزرار<span>هدف اللمس ٤٤ بكسل · فعل واحد واضح على كل زر</span></h2>
+<div class="card">
+  <div class="row">
+    <button class="btn primary">احفظ الدفعة</button>
+    <button class="btn secondary">إلغاء</button>
+    <button class="btn danger">أرشف الفرد</button>
+    <button class="btn ghost">عرض التفاصيل</button>
+    <button class="btn primary" disabled>معطّل</button>
+    <button class="btn primary loading">جاري الحفظ</button>
+  </div>
+</div>
+
+<h2>٤. الحقول<span>تسمية فوق دايماً · خطأ بنصّه تحت · المقفول بالصلاحية بيبان مش بيختفي</span></h2>
+<div class="card">
+  <label class="f" for="n1">اسم الفرد</label>
+  <input class="inp" id="n1" value="محمد أحمد سليمان">
+  <label class="f" for="n2">تليفون</label>
+  <input class="inp" id="n2" inputmode="numeric" value="01012345678">
+  <label class="f" for="n3">الرقم القومي</label>
+  <input class="inp err" id="n3" value="3120707031234">
+  <div class="errmsg">الرقم القومي لازم ١٤ رقم</div>
+  <label class="f">المبلغ المدفوع</label>
+  <div class="locked">🔒 مقفول — محتاج صلاحية «المدفوعات». الحقل ظاهر عشان تعرف إن فيه إجراء ومين يقدر يعمله.</div>
+  <label class="f" for="n4">ملاحظات (معطّل)</label>
+  <input class="inp" id="n4" disabled value="مش قابل للتعديل في الحالة دي">
+</div>
+
+<h2>٥. الشارات<span>الحالة بلون + كلمة، مش لون لوحده</span></h2>
+<div class="card"><div class="row">
+  <span class="chip ok">نشط</span><span class="chip bad">محذوف</span><span class="chip warn">محتاج مراجعة</span>
+  <span class="chip neutral">قيد الانتظار</span><span class="chip gold">إيصال R990285</span>
+</div></div>
+
+<h2>٦. الجدول<span>رأس ثابت · سحب أفقي على الموبايل · صفوف ٤٨</span></h2>
+<div class="tblwrap">
+  <table>
+    <thead><tr><th>الاسم</th><th>القطاع</th><th>المرحلة</th><th>المدفوع</th><th>الحالة</th></tr></thead>
+    <tbody>
+      <tr><td>محمد أحمد سليمان</td><td>كشافة</td><td>أولى إعدادي</td><td class="num">400</td><td><span class="chip ok">نشط</span></td></tr>
+      <tr class="sel"><td>مريم سمير فؤاد</td><td>زهرات</td><td>سادسة ابتدائي</td><td class="num">250</td><td><span class="chip ok">نشط</span></td></tr>
+      <tr><td>أبانوب جورج بهجت</td><td>كشافة</td><td>أولى إعدادي</td><td class="num">0</td><td><span class="chip warn">محتاج مراجعة</span></td></tr>
+      <tr class="del"><td>كاراس اسحق جميل</td><td>كشافة</td><td>ثالثة إعدادي</td><td class="num">0</td><td><span class="chip bad">محذوف</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>٧. الكروت الإحصائية<span>رقم كبير + شرح سطر واحد</span></h2>
+<div class="stat">
+  <div class="k"><b>2,580</b><span>فرد نشط</span></div>
+  <div class="k"><b>258,000</b><span>إجمالي المطلوب</span></div>
+  <div class="k warnk"><b>10</b><span>صفوف محتاجة مراجعة</span></div>
+</div>
+
+<h2>٨. التبويبات والفلتر<span>التبويب النشط بخط سفلي · الفلتر بيوري عدده</span></h2>
+<div class="card">
+  <div class="tabs"><button class="on">الأفراد</button><button>الدفعات</button><button>الحضور</button><button>العهدة</button></div>
+  <div class="filterbar" style="margin-top:12px">
+    <button class="btn secondary">فلتر <span class="badge-count">2</span></button>
+    <span class="chip neutral">كشافة ✕</span><span class="chip neutral">غير نشط ✕</span>
+  </div>
+</div>
+
+<h2>٩. المودال<span>على الموبايل ورقة من تحت · الإجراء الخطر على الشمال بلون الخطر</span></h2>
+<div class="sheet">
+  <div class="hd"><b>تأكيد الأرشفة</b><button class="btn ghost" style="min-height:32px">✕</button></div>
+  <p style="font-size:14px;margin:0 0 12px">هتأرشف الفرد «كاراس اسحق جميل» (كشافة · قيد ٢٧٧). الأرشفة مش حذف: البيانات بتفضل والأثر بيتسجل في التدقيق.</p>
+  <div class="row"><button class="btn danger">أرشف الفرد</button><button class="btn secondary">رجوع</button></div>
+</div>
+
+<h2>١٠. التنبيهات<span>النص بيقول اللي حصل · بيختفي بعد ٤ ثواني</span></h2>
+<div class="toast ok">✓ الدفعة اتسجلت — إيصال R990285</div>
+<div class="toast bad">✕ الدفعة اتلغت — قيد الخزنة ماتكتبش</div>
+<div class="toast info">i الفرد اتنقل من كشافة لمرشدات</div>
+
+<h2>١١. الحالات الفارغة والتحميل<span>مفيش شاشة بيضا من غير تفسير</span></h2>
+<div class="card">
+  <div class="empty"><b>مفيش نتائج</b>جرّب تشيل فلتر القطاع</div>
+  <div style="margin-top:16px"><div class="sk" style="width:60%"></div><div class="sk" style="width:85%"></div><div class="sk" style="width:40%"></div></div>
+</div>
+
+<div class="note"><b>ملاحظة للاعتماد:</b> النظام ده مبني على هوية البرنامج الحالية (نفس الألوان والخط) عشان الشاشات الجديدة تبان امتداد للقديمة. أي شاشة هتتبني من المكونات دي بس، وكل شاشة هتتبعت بصورة قبل ما تتعتمد.</div>
+</div>
+</body></html>
