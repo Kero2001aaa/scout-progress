@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خطة إعادة بناء برنامج أڤا شنودة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F3F5FB;font-family:'Cairo',system-ui,Tahoma,sans-serif;color:#141A2E;font-size:14px;line-height:1.75}
+header{background:linear-gradient(160deg,#1F2A63,#16204A);color:#fff;padding:20px 16px 26px;border-radius:0 0 22px 22px}
+h1{margin:0;font-size:18px;font-weight:800}
+.sub{font-size:12px;opacity:.8;margin-top:6px}
+.wrap{padding:14px;max-width:760px;margin:0 auto}
+.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 2px rgba(20,26,46,.06);margin-bottom:12px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{flex:1 1 100px;background:#EEF2FF;border:1px solid #D6E0FF;border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px;color:#2B41B8}
+.stat span{font-size:11px;color:#6B7488}
+h2{font-size:15px;font-weight:800;margin:22px 0 8px;padding-right:2px}
+h2 .code{color:#2B41B8}
+.pgoal{font-size:12px;color:#6B7488;margin:0 0 10px}
+.mt{font-size:13px;font-weight:800;margin:14px 0 6px;color:#1F2A63}
+.step{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(20,26,46,.06);border-right:3px solid #E3E8F3}
+.step.done{border-right-color:#22A06B}
+.step.prog{border-right-color:#E0A100}
+.step.idle{border-right-color:#C9D0E0}
+.sid{font-size:11px;color:#6B7488}
+.stitle{font-weight:800;font-size:13.5px;margin:2px 0 6px}
+.row{font-size:12.5px;margin:2px 0}
+.row b{color:#1F2A63;font-weight:600}
+.badge{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:20px;font-weight:600}
+.b-verified{background:#E4F6EC;color:#1B7A4F}
+.b-completed{background:#E4F6EC;color:#1B7A4F}
+.b-inprogress{background:#FFF3D6;color:#8A6300}
+.b-notstarted{background:#EEF1F7;color:#6B7488}
+.b-blocked{background:#FDE7E7;color:#A32020}
+.b-failed{background:#FDE7E7;color:#A32020}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+td,th{padding:6px 4px;border-bottom:1px solid #EDF0F6;text-align:right;vertical-align:top}
+th{color:#6B7488;font-weight:600;font-size:11.5px}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+footer{text-align:center;font-size:11px;color:#8891A6;padding:18px 0 30px}
+a{color:#2B41B8}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap" style="padding:0">
+<h1>خطة إعادة بناء برنامج أڤا شنودة</h1>
+<div class="sub">10 مراحل · 28 مجموعة عمل · 73 خطوة — نسخة أولى للاتفاق قبل أي تنفيذ</div>
+</div>
+</header>
+<div class="wrap">
+<div class="card">
+<div class="stats">
+<div class="stat"><b>10</b><span>مراحل</span></div>
+<div class="stat"><b>28</b><span>مجموعات</span></div>
+<div class="stat"><b>73</b><span>خطوات</span></div>
+<div class="stat"><b>10</b><span>خلصت</span></div>
+</div>
+<div class="legend">
+<span class="badge b-verified">متأكَّد: 8</span>
+<span class="badge b-completed">خلص: 2</span>
+<span class="badge b-inprogress">شغّال: 1</span>
+<span class="badge b-notstarted">لم يبدأ: 62</span>
+<span class="badge b-blocked">متعطّل: 0</span>
+<span class="badge b-failed">فشل: 0</span>
+</div></div>
+<div class="card"><b style="font-size:13px">حالة الفحص الحالية (بيسلاين)</b><table>
+<tr><td>تشغيل الخدمة</td><td style='color:#6B7488'>health = 200، النوع tables</td></tr>
+<tr><td>الأفراد في القاعدة</td><td style='color:#6B7488'>2581 (بصمة ثابتة)</td></tr>
+<tr><td>جداول القاعدة</td><td style='color:#6B7488'>51</td></tr>
+<tr><td>مسارات API</td><td style='color:#6B7488'>78</td></tr>
+<tr><td>قدرات الصلاحيات</td><td style='color:#6B7488'>15</td></tr>
+<tr><td>ملفات الاختبار</td><td style='color:#6B7488'>48 ملف</td></tr>
+<tr><td>ملفات الميجريشن</td><td style='color:#6B7488'>18 ملف</td></tr>
+<tr><td>تبعيات الإنتاج</td><td style='color:#6B7488'>2 (pg، fflate) — Node 22</td></tr>
+<tr><td>حالة Git</td><td style='color:#6B7488'>نظيف، بلا تغييرات غير مدفوعة</td></tr>
+<tr><td>اختبارات أُعيد تشغيلها الآن</td><td style='color:#6B7488'>status_switches 7/7 · badges_engine 19/19</td></tr>
+<tr><td>اختبارات مسجّلة من تشغيل سابق</td><td style='color:#6B7488'>attendance 13/13 · store_custody 20/20 · activity_entity 20/20 · act_modules 21/21 · act_modules_cycle 5/5</td></tr>
+<tr><td>لم يُعَد تشغيله في هذا الفحص</td><td style='color:#6B7488'>باقي المجموعات (كل مجموعة ≈٩٠ ثانية) — مذكور كحد بيئة مش كنقص</td></tr>
+</table></div>
+<div class="card"><b style="font-size:13px">القرارات المطلوبة منك</b><table>
+<tr><th>#</th><th>القرار</th><th>الوضع الحالي</th></tr>
+<tr><td>١</td><td>أي ميزة تتنفّذ؟</td><td style='color:#6B7488'>الخطة دي، بند بند، بموافقتك قبل التنفيذ</td></tr>
+<tr><td>٢</td><td>ترتيب المراحل</td><td style='color:#6B7488'>٠ ← ١ ← ٢ ← ٣ ← ٤ ← ٥ ← ٦ ← ٧ ← ٨ ← ٩</td></tr>
+<tr><td>٣</td><td>الواجهة</td><td style='color:#6B7488'>لك حق تغيير أي شاشة أو أي قرار بصري</td></tr>
+<tr><td>٤</td><td>البيانات الحالية</td><td style='color:#6B7488'>لا تغيير ولا حذف لأي سجل أو مبلغ</td></tr>
+<tr><td>٥</td><td>النشر</td><td style='color:#6B7488'>لا merge ولا deploy على main إلا بكلمتك</td></tr>
+</table></div>
+<h2><span class="code">المرحلة ٠</span> — الفحص والتأسيس والبيسلاين</h2>
+<p class="pgoal">نعرف المشروع كويس قبل أي تغيير، ونسجّل نتائج حقيقية نقيس عليها بعدين.</p>
+<div class="mt">٠.١ · جرد المشروع</div>
+<div class="step done">
+<div class="sid">٠.١.١</div><div class="stitle">جرد الهيكل والملفات <span class="badge b-verified">متأكَّد</span></div>
+<div class="row"><b>الهدف:</b> حصر كل مجلد وملف ووظيفته.</div>
+<div class="row"><b>النطاق:</b> المستودع كامل</div>
+<div class="row"><b>الملفات:</b> server.js، src/index.js، public/*، docs/*</div>
+<div class="row"><b>معيار القبول:</b> قائمة كاملة بلا مجلد غير مفسّر.</div>
+<div class="row"><b>الاختبار المطلوب:</b> مراجعة يدوية + wc -l</div>
+<div class="row"><b>المخرَج:</b> جدول جرد</div>
+</div>
+<div class="step done">
+<div class="sid">٠.١.٢</div><div class="stitle">جرد الـ API <span class="badge b-verified">متأكَّد</span></div>
+<div class="row"><b>الهدف:</b> حصر كل مسار وطريقته وصلاحيته.</div>
+<div class="row"><b>النطاق:</b> 78 مسار تحت /api</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> كل مسار مكتوب مع القدرة المطلوبة.</div>
+<div class="row"><b>الاختبار المطلوب:</b> grep على p === "/api/..."</div>
+<div class="row"><b>المخرَج:</b> قائمة 78 مسار</div>
+</div>
+<div class="step done">
+<div class="sid">٠.١.٣</div><div class="stitle">جرد قاعدة البيانات <span class="badge b-verified">متأكَّد</span></div>
+<div class="row"><b>الهدف:</b> حصر الجداول والعلاقات والميجريشن.</div>
+<div class="row"><b>النطاق:</b> 51 جدول + 18 ملف SQL</div>
+<div class="row"><b>الملفات:</b> migrations-*.sql، docs/schema-reconstructed.sql</div>
+<div class="row"><b>معيار القبول:</b> مخطط مرجعي مطابق للقاعدة الفعلية.</div>
+<div class="row"><b>الاختبار المطلوب:</b> استعلام information_schema</div>
+<div class="row"><b>المخرَج:</b> مخطط + عدد الجداول</div>
+</div>
+<div class="step done">
+<div class="sid">٠.١.٤</div><div class="stitle">جرد الصلاحيات <span class="badge b-verified">متأكَّد</span></div>
+<div class="row"><b>الهدف:</b> حصر القدرات والأدوار.</div>
+<div class="row"><b>النطاق:</b> 15 قدرة ثابتة</div>
+<div class="row"><b>الملفات:</b> src/index.js (KNOWN_ACTS)</div>
+<div class="row"><b>معيار القبول:</b> كل قدرة مربوطة بمسارها.</div>
+<div class="row"><b>الاختبار المطلوب:</b> قراءة الكود + فحص ٧/٧</div>
+<div class="row"><b>المخرَج:</b> مصفوفة مبدئية</div>
+</div>
+<div class="step done">
+<div class="sid">٠.١.٥</div><div class="stitle">جرد الواجهة <span class="badge b-verified">متأكَّد</span></div>
+<div class="row"><b>الهدف:</b> حصر شاشات الواجهة وحجمها.</div>
+<div class="row"><b>النطاق:</b> public/*.js</div>
+<div class="row"><b>الملفات:</b> app-live.js، screens.js، screens2.js، layers-app.js</div>
+<div class="row"><b>معيار القبول:</b> قائمة شاشات مع عدد الأسطر.</div>
+<div class="row"><b>الاختبار المطلوب:</b> wc -l + قراءة</div>
+<div class="row"><b>المخرَج:</b> خريطة شاشات</div>
+</div>
+<div class="mt">٠.٢ · البيسلاين التشغيلي</div>
+<div class="step done">
+<div class="sid">٠.٢.١</div><div class="stitle">تشغيل الخدمة وفحص الصحة <span class="badge b-verified">متأكَّد</span></div>
+<div class="row"><b>الهدف:</b> نتأكد إن التطبيق بيقوم على القاعدة.</div>
+<div class="row"><b>النطاق:</b> بيئة الاختبار scout_test</div>
+<div class="row"><b>الملفات:</b> server.js، /api/health</div>
+<div class="row"><b>معيار القبول:</b> health=200 وعدد الأفراد مطابق.</div>
+<div class="row"><b>الاختبار المطلوب:</b> curl /api/health</div>
+<div class="row"><b>المخرَج:</b> health=200، members=2581، tables=51، Node 22</div>
+</div>
+<div class="step done">
+<div class="sid">٠.٢.٢</div><div class="stitle">تشغيل عيّنة اختبارات <span class="badge b-verified">متأكَّد</span></div>
+<div class="row"><b>الهدف:</b> نسجّل نتائج حقيقية مش افتراضات.</div>
+<div class="row"><b>النطاق:</b> مجموعات: status_switches، badges_engine</div>
+<div class="row"><b>الملفات:</b> tests/*.py</div>
+<div class="row"><b>معيار القبول:</b> كل مجموعة تعدّي بالكامل.</div>
+<div class="row"><b>الاختبار المطلوب:</b> python3 tests/&lt;name&gt;.py</div>
+<div class="row"><b>المخرَج:</b> status_switches 7/7، badges_engine 19/19</div>
+</div>
+<div class="step prog">
+<div class="sid">٠.٢.٣</div><div class="stitle">خريطة تغطية الاختبارات <span class="badge b-inprogress">شغّال</span></div>
+<div class="row"><b>الهدف:</b> نعرف إيه المغطى وإيه اللي متغطّاش.</div>
+<div class="row"><b>النطاق:</b> 48 ملف اختبار</div>
+<div class="row"><b>الملفات:</b> tests/*.py</div>
+<div class="row"><b>معيار القبول:</b> جدول: مسار ← اختبار، والفراغات واضحة.</div>
+<div class="row"><b>الاختبار المطلوب:</b> تحليل ثابت + تشغيل متتابع</div>
+<div class="row"><b>المخرَج:</b> تقرير تغطية</div>
+</div>
+<div class="step idle">
+<div class="sid">٠.٢.٤</div><div class="stitle">سجل الدين التقني والمخاطر <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> تسجيل المشاكل الحالية بترتيب خطورتها.</div>
+<div class="row"><b>النطاق:</b> الكود كامل</div>
+<div class="row"><b>الملفات:</b> docs/EXECUTION-LEDGER.md</div>
+<div class="row"><b>معيار القبول:</b> كل مشكلة لها سبب وأثر وأولوية.</div>
+<div class="row"><b>الاختبار المطلوب:</b> مراجعة كود + نتائج البيسلاين</div>
+<div class="row"><b>المخرَج:</b> سجل مخاطر</div>
+</div>
+<div class="mt">٠.٣ · توثيق الخطة والبروتوكول</div>
+<div class="step done">
+<div class="sid">٠.٣.١</div><div class="stitle">تثبيت البروتوكول الجديد <span class="badge b-verified">متأكَّد</span></div>
+<div class="row"><b>الهدف:</b> نسخة v2 بكل الأقسام ١٤، والأصل محفوظ.</div>
+<div class="row"><b>النطاق:</b> docs/PROTOCOL.md</div>
+<div class="row"><b>الملفات:</b> docs/PROTOCOL.md، docs/PROTOCOL-v1.md</div>
+<div class="row"><b>معيار القبول:</b> §١٤ موجود، v1 محفوظ، صفر تغيير في الكود.</div>
+<div class="row"><b>الاختبار المطلوب:</b> مراجعة الملف + git diff</div>
+<div class="row"><b>المخرَج:</b> PROTOCOL v2</div>
+</div>
+<div class="step done">
+<div class="sid">٠.٣.٢</div><div class="stitle">نشر الخطة على صفحة /plan/ <span class="badge b-completed">خلص</span></div>
+<div class="row"><b>الهدف:</b> الخطة متاحة على الموقع.</div>
+<div class="row"><b>النطاق:</b> موقع المتابعة</div>
+<div class="row"><b>الملفات:</b> /tmp/sp/plan/index.html</div>
+<div class="row"><b>معيار القبول:</b> الصفحة تفتح 200 وتعرض كل المراحل.</div>
+<div class="row"><b>الاختبار المطلوب:</b> curl + فحص بصري</div>
+<div class="row"><b>المخرَج:</b> رابط صفحة</div>
+</div>
+<div class="step done">
+<div class="sid">٠.٣.٣</div><div class="stitle">نشر الخطة كمستند Google <span class="badge b-completed">خلص</span></div>
+<div class="row"><b>الهدف:</b> نسخة قابلة للتعليق والتعديل.</div>
+<div class="row"><b>النطاق:</b> مجلد التطبيق</div>
+<div class="row"><b>الملفات:</b> Google Docs</div>
+<div class="row"><b>معيار القبول:</b> المستند داخل مجلد التطبيق ومقروء.</div>
+<div class="row"><b>الاختبار المطلوب:</b> فتح المستند</div>
+<div class="row"><b>المخرَج:</b> رابط مستند</div>
+</div>
+<h2><span class="code">المرحلة ١</span> — شبكة الأمان والاختبارات</h2>
+<p class="pgoal">أي تغيير بعد كده يبقى مضمون: أمر واحد يشغّل كل الاختبارات ويقول الحقيقة.</p>
+<div class="mt">١.١ · مشغّل اختبارات واحد</div>
+<div class="step idle">
+<div class="sid">١.١.١</div><div class="stitle">سكربت run-tests <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> يشغّل الخدمة وكل المجموعات ويسجّل النتائج في ملف.</div>
+<div class="row"><b>النطاق:</b> tests/</div>
+<div class="row"><b>الملفات:</b> scripts/run-tests.sh</div>
+<div class="row"><b>معيار القبول:</b> أمر واحد يطلع تقرير pass/fail لكل مجموعة.</div>
+<div class="row"><b>الاختبار المطلوب:</b> تشغيل السكربت على كل المجموعات</div>
+<div class="row"><b>المخرَج:</b> تقرير واحد مجمّع</div>
+</div>
+<div class="step idle">
+<div class="sid">١.١.٢</div><div class="stitle">تغطية كل مسار API <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> كل مسار له اختبار واحد على الأقل.</div>
+<div class="row"><b>النطاق:</b> 78 مسار</div>
+<div class="row"><b>الملفات:</b> tests/*.py</div>
+<div class="row"><b>معيار القبول:</b> كل المسارات مغطاة أو مبرَّر عدم تغطيتها.</div>
+<div class="row"><b>الاختبار المطلوب:</b> تقرير تغطية آلي</div>
+<div class="row"><b>المخرَج:</b> جدول مسار ← اختبار</div>
+</div>
+<div class="step idle">
+<div class="sid">١.١.٣</div><div class="stitle">حارس بصمة البيانات <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> أي اختبار مينفعش يغيّر بيانات ثابتة.</div>
+<div class="row"><b>النطاق:</b> scout_test</div>
+<div class="row"><b>الملفات:</b> tests/_ledger_common.py</div>
+<div class="row"><b>معيار القبول:</b> بصمة البيانات زي ما هي قبل وبعد كل مجموعة.</div>
+<div class="row"><b>الاختبار المطلوب:</b> مقارنة md5</div>
+<div class="row"><b>المخرَج:</b> fingerprint 26063d95… محفوظ</div>
+</div>
+<div class="mt">١.٢ · بيئة اختبار قابلة للإعادة</div>
+<div class="step idle">
+<div class="sid">١.٢.١</div><div class="stitle">إعادة بناء scout_test بأمر واحد <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> نسخة اختبار نضيفة في دقائق.</div>
+<div class="row"><b>النطاق:</b> قاعدة الاختبار</div>
+<div class="row"><b>الملفات:</b> scripts/</div>
+<div class="row"><b>معيار القبول:</b> الأمر يعيد البناء ويطلع 2581 فرد.</div>
+<div class="row"><b>الاختبار المطلوب:</b> تشغيل مزدوج ومقارنة</div>
+<div class="row"><b>المخرَج:</b> سكربت إعادة بناء</div>
+</div>
+<div class="step idle">
+<div class="sid">١.٢.٢</div><div class="stitle">تدريب استرجاع نسخة احتياطية <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> نتأكد إن النسخ بتترجع فعلًا.</div>
+<div class="row"><b>النطاق:</b> نسخة الاختبار</div>
+<div class="row"><b>الملفات:</b> scripts/backup.sh</div>
+<div class="row"><b>معيار القبول:</b> استرجاع كامل ناجح موثّق بالوقت.</div>
+<div class="row"><b>الاختبار المطلوب:</b> تجربة استرجاع</div>
+<div class="row"><b>المخرَج:</b> محضر تدريب</div>
+</div>
+<h2><span class="code">المرحلة ٢</span> — سلامة البيانات والمخطط</h2>
+<p class="pgoal">البيانات الحالية مقدّسة: نحميها بقيود وتدقيق ومخطط مرجعي.</p>
+<div class="mt">٢.١ · مخطط مرجعي واحد</div>
+<div class="step idle">
+<div class="sid">٢.١.١</div><div class="stitle">schema.sql من القاعدة الفعلية <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> مصدر حقيقة واحد للمخطط.</div>
+<div class="row"><b>النطاق:</b> 51 جدول</div>
+<div class="row"><b>الملفات:</b> docs/schema.sql</div>
+<div class="row"><b>معيار القبول:</b> الملف يعيد بناء القاعدة من الصفر.</div>
+<div class="row"><b>الاختبار المطلوب:</b> بناء قاعدة فاضية من الملف</div>
+<div class="row"><b>المخرَج:</b> schema.sql</div>
+</div>
+<div class="step idle">
+<div class="sid">٢.١.٢</div><div class="stitle">سجل ميجريشن مرقّم <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> بدل 18 ملف متفرق بلا ترتيب.</div>
+<div class="row"><b>النطاق:</b> 18 ملف</div>
+<div class="row"><b>الملفات:</b> migrations/*.sql</div>
+<div class="row"><b>معيار القبول:</b> ترتيب واضح وكل ملف يتنفّذ مرة واحدة.</div>
+<div class="row"><b>الاختبار المطلوب:</b> تشغيل متسلسل من الصفر</div>
+<div class="row"><b>المخرَج:</b> سجل ميجريشن</div>
+</div>
+<div class="step idle">
+<div class="sid">٢.١.٣</div><div class="stitle">تقرير القيود الناقصة <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> نعرف العلاقات غير المحمية بقيد.</div>
+<div class="row"><b>النطاق:</b> كل الجداول</div>
+<div class="row"><b>الملفات:</b> docs/</div>
+<div class="row"><b>معيار القبول:</b> تقرير فقط، بدون تعديل.</div>
+<div class="row"><b>الاختبار المطلوب:</b> استعلام قيود</div>
+<div class="row"><b>المخرَج:</b> تقرير فجوات</div>
+</div>
+<div class="mt">٢.٢ · المعرّفات والتدقيق</div>
+<div class="step idle">
+<div class="sid">٢.٢.١</div><div class="stitle">تخصيص id موحّد <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> كل كتابة جديدة تاخد id صح.</div>
+<div class="row"><b>النطاق:</b> كل جداول الإدخال</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> لا إدخال بدون id، ولا تعارض.</div>
+<div class="row"><b>الاختبار المطلوب:</b> فحص تكرارات</div>
+<div class="row"><b>المخرَج:</b> دالة تخصيص واحدة</div>
+</div>
+<div class="step idle">
+<div class="sid">٢.٢.٢</div><div class="stitle">تغطية التدقيق لكل كتابة <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> كل تغيير له أثر في audit.</div>
+<div class="row"><b>النطاق:</b> كل مسارات الكتابة</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> كل مسار كتابة يكتب سطر تدقيق.</div>
+<div class="row"><b>الاختبار المطلوب:</b> فحص آلي على المسارات</div>
+<div class="row"><b>المخرَج:</b> تقرير تغطية تدقيق</div>
+</div>
+<div class="step idle">
+<div class="sid">٢.٢.٣</div><div class="stitle">فحص اليتامى والتكرار <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> كشف السجلات المعلّقة.</div>
+<div class="row"><b>النطاق:</b> كل الجداول</div>
+<div class="row"><b>الملفات:</b> docs/</div>
+<div class="row"><b>معيار القبول:</b> تقرير أعداد بلا تعديل.</div>
+<div class="row"><b>الاختبار المطلوب:</b> استعلامات فحص</div>
+<div class="row"><b>المخرَج:</b> تقرير نظافة بيانات</div>
+</div>
+<h2><span class="code">المرحلة ٣</span> — المصادقة والصلاحيات</h2>
+<p class="pgoal">كل واحد يشوف ويعمل اللي مسموح له بس.</p>
+<div class="mt">٣.١ · الجلسات</div>
+<div class="step idle">
+<div class="sid">٣.١.١</div><div class="stitle">مراجعة دورة الجلسة <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> إنشاء، انتهاء، إبطال، خروج.</div>
+<div class="row"><b>النطاق:</b> auth</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> لا جلسة تفضل شغالة بعد الخروج.</div>
+<div class="row"><b>الاختبار المطلوب:</b> اختبار جلسة</div>
+<div class="row"><b>المخرَج:</b> تقرير دورة حياة</div>
+</div>
+<div class="step idle">
+<div class="sid">٣.١.٢</div><div class="stitle">قفل المحاولات <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> منع التخمين على كلمة السر.</div>
+<div class="row"><b>النطاق:</b> login</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> قفل بعد عدد محاولات ووقت انتظار.</div>
+<div class="row"><b>الاختبار المطلوب:</b> اختبار محاولات فاشلة</div>
+<div class="row"><b>المخرَج:</b> قفل + عدّاد</div>
+</div>
+<div class="mt">٣.٢ · مصفوفة الصلاحيات</div>
+<div class="step idle">
+<div class="sid">٣.٢.١</div><div class="stitle">مصفوفة 15 قدرة × الأدوار <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> مرجع واضح لكل صلاحية.</div>
+<div class="row"><b>النطاق:</b> 15 قدرة</div>
+<div class="row"><b>الملفات:</b> docs/PERMISSIONS.md</div>
+<div class="row"><b>معيار القبول:</b> كل دور وقدراته في جدول واحد.</div>
+<div class="row"><b>الاختبار المطلوب:</b> مراجعة مع الكابتن</div>
+<div class="row"><b>المخرَج:</b> وثيقة صلاحيات</div>
+</div>
+<div class="step idle">
+<div class="sid">٣.٢.٢</div><div class="stitle">اختبار حماية كل مسار <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> كل مسار يرفض غير المصرّح.</div>
+<div class="row"><b>النطاق:</b> 78 مسار</div>
+<div class="row"><b>الملفات:</b> tests/</div>
+<div class="row"><b>معيار القبول:</b> كل مسار: مرفوض بلا توكن، ومرفوض بصلاحية أقل.</div>
+<div class="row"><b>الاختبار المطلوب:</b> اختبار آلي شامل</div>
+<div class="row"><b>المخرَج:</b> تقرير حماية</div>
+</div>
+<div class="step idle">
+<div class="sid">٣.٢.٣</div><div class="stitle">استرجاع كلمة السر بلا تكلفة <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> بدون SMS مدفوع.</div>
+<div class="row"><b>النطاق:</b> auth</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> طريق استرجاع شغّال مجانًا.</div>
+<div class="row"><b>الاختبار المطلوب:</b> اختبار استرجاع</div>
+<div class="row"><b>المخرَج:</b> طريق استرجاع</div>
+</div>
+<h2><span class="code">المرحلة ٤</span> — إكمال الأنظمة الأساسية</h2>
+<p class="pgoal">كل نظام له كيان ومسار واحد واضح واختبار مقفول.</p>
+<div class="mt">٤.١ · الأفراد والمراحل والقطاعات</div>
+<div class="step idle">
+<div class="sid">٤.١.١</div><div class="stitle">ثبات بيانات الأفراد <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> لا تغيير في أي سجل موجود.</div>
+<div class="row"><b>النطاق:</b> 2581 فرد</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> البصمة زي ما هي بعد كل خطوة.</div>
+<div class="row"><b>الاختبار المطلوب:</b> مقارنة بصمة</div>
+<div class="row"><b>المخرَج:</b> تقرير ثبات</div>
+</div>
+<div class="step idle">
+<div class="sid">٤.١.٢</div><div class="stitle">نقل المرحلة والقطاع <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> النقل بيسجّل التاريخ مش بيمسح.</div>
+<div class="row"><b>النطاق:</b> members، stages</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> النقل لا يفقد بيانات ولا يكرّر سجل.</div>
+<div class="row"><b>الاختبار المطلوب:</b> اختبار نقل</div>
+<div class="row"><b>المخرَج:</b> مسار نقل</div>
+</div>
+<div class="mt">٤.٢ · الحضور</div>
+<div class="step idle">
+<div class="sid">٤.٢.١</div><div class="stitle">ثوابت الحضور <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> الغياب والحضور ما يتناقضوش.</div>
+<div class="row"><b>النطاق:</b> attendance</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> 13 ثابت حضور كلهم بيعدّوا.</div>
+<div class="row"><b>الاختبار المطلوب:</b> tests/attendance_invariants.py</div>
+<div class="row"><b>المخرَج:</b> 13/13</div>
+</div>
+<div class="step idle">
+<div class="sid">٤.٢.٢</div><div class="stitle">تقارير الحضور <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> تقارير بالقطاع والمرحلة والشهر.</div>
+<div class="row"><b>النطاق:</b> attendance</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> الأرقام تطابق القاعدة.</div>
+<div class="row"><b>الاختبار المطلوب:</b> مطابقة مجموع</div>
+<div class="row"><b>المخرَج:</b> تقرير حضور</div>
+</div>
+<div class="mt">٤.٣ · الفلوس والاشتراكات</div>
+<div class="step idle">
+<div class="sid">٤.٣.١</div><div class="stitle">دفتر الفلوس <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> كل جنيه له حركة وسجل.</div>
+<div class="row"><b>النطاق:</b> ledger</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> الرصيد = مجموع الحركات دايمًا.</div>
+<div class="row"><b>الاختبار المطلوب:</b> tests/ledger_money.py</div>
+<div class="row"><b>المخرَج:</b> دفتر مقفول</div>
+</div>
+<div class="step idle">
+<div class="sid">٤.٣.٢</div><div class="stitle">الإعفاء والترحيل <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> إعفاء وترحيل بلا فقد أو تكرار.</div>
+<div class="row"><b>النطاق:</b> fees</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> كل حالة إعفاء لها سبب مسجّل.</div>
+<div class="row"><b>الاختبار المطلوب:</b> fee_exempt، fee_rollover</div>
+<div class="row"><b>المخرَج:</b> مسارين مقفولين</div>
+</div>
+<div class="step idle">
+<div class="sid">٤.٣.٣</div><div class="stitle">لا تغيير في أي مبلغ موجود <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> حماية القيم المالية الحالية.</div>
+<div class="row"><b>النطاق:</b> كل المبالغ</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> بصمة المبالغ زي ما هي.</div>
+<div class="row"><b>الاختبار المطلوب:</b> مقارنة قبل/بعد</div>
+<div class="row"><b>المخرَج:</b> تقرير ثبات مالي</div>
+</div>
+<div class="mt">٤.٤ · المعسكر</div>
+<div class="step idle">
+<div class="sid">٤.٤.١</div><div class="stitle">تسجيل المعسكر <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> تسجيل ومقاعد ومدفوعات.</div>
+<div class="row"><b>النطاق:</b> camp</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> المقاعد والمدفوعات متسقة.</div>
+<div class="row"><b>الاختبار المطلوب:</b> camp_custody</div>
+<div class="row"><b>المخرَج:</b> مسار معسكر</div>
+</div>
+<div class="mt">٤.٥ · الأنشطة</div>
+<div class="step idle">
+<div class="sid">٤.٥.١</div><div class="stitle">١٥ قدرة نشاط <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> قدرات ثابتة وتعطيل باحتفاظ بالبيانات.</div>
+<div class="row"><b>النطاق:</b> activities</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> act_modules 21/21 و act_modules_cycle 5/5.</div>
+<div class="row"><b>الاختبار المطلوب:</b> المجموعتين</div>
+<div class="row"><b>المخرَج:</b> 21/21 + 5/5</div>
+</div>
+<div class="step idle">
+<div class="sid">٤.٥.٢</div><div class="stitle">لوحة الأنشطة <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> شاشة واحدة لكل أنشطة السنة.</div>
+<div class="row"><b>النطاق:</b> activities</div>
+<div class="row"><b>الملفات:</b> public/</div>
+<div class="row"><b>معيار القبول:</b> إضافة/تعديل/تعطيل من الموبايل.</div>
+<div class="row"><b>الاختبار المطلوب:</b> فحص يدوي + اختبار API</div>
+<div class="row"><b>المخرَج:</b> شاشة أنشطة</div>
+</div>
+<div class="mt">٤.٦ · الشارات</div>
+<div class="step idle">
+<div class="sid">٤.٦.١</div><div class="stitle">محرك التقييم <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> قراءة من القاعدة مش من الكود.</div>
+<div class="row"><b>النطاق:</b> badges</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> badges_engine 19/19.</div>
+<div class="row"><b>الاختبار المطلوب:</b> tests/badges_engine.py</div>
+<div class="row"><b>المخرَج:</b> 19/19</div>
+</div>
+<div class="step idle">
+<div class="sid">٤.٦.٢</div><div class="stitle">كشف نتيجة الفرد <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> كل بند ووزنه ودرجة الاجتياز.</div>
+<div class="row"><b>النطاق:</b> badges</div>
+<div class="row"><b>الملفات:</b> public/</div>
+<div class="row"><b>معيار القبول:</b> النتيجة تطابق حساب الورقة.</div>
+<div class="row"><b>الاختبار المطلوب:</b> مطابقة يدوية لعيّنة</div>
+<div class="row"><b>المخرَج:</b> كشف نتيجة</div>
+</div>
+<div class="mt">٤.٧ · المخزن والعهدة</div>
+<div class="step idle">
+<div class="sid">٤.٧.١</div><div class="stitle">الأصناف والعهدة <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> صنف، كمية، عهدة، إرجاع.</div>
+<div class="row"><b>النطاق:</b> store</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> store_custody 20/20.</div>
+<div class="row"><b>الاختبار المطلوب:</b> tests/store_custody.py</div>
+<div class="row"><b>المخرَج:</b> 20/20</div>
+</div>
+<div class="step idle">
+<div class="sid">٤.٧.٢</div><div class="stitle">موافقات المخزن <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> الصرف بموافقة مسجّلة.</div>
+<div class="row"><b>النطاق:</b> approvals</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> لا صرف بدون موافقة.</div>
+<div class="row"><b>الاختبار المطلوب:</b> اختبار موافقة</div>
+<div class="row"><b>المخرَج:</b> مسار موافقات</div>
+</div>
+<h2><span class="code">المرحلة ٥</span> — توحيد الـ API</h2>
+<p class="pgoal">شكل واحد لكل المسارات: تحقق، أخطاء، صفحات، توثيق.</p>
+<div class="mt">٥.١ · عقد موحّد</div>
+<div class="step idle">
+<div class="sid">٥.١.١</div><div class="stitle">تحقق مدخلات موحّد <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> رفض المدخل الغلط قبل القاعدة.</div>
+<div class="row"><b>النطاق:</b> 78 مسار</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> كل مسار بيرفض المدخل الناقص برسالة واضحة.</div>
+<div class="row"><b>الاختبار المطلوب:</b> اختبار مدخلات غلط</div>
+<div class="row"><b>المخرَج:</b> طبقة تحقق</div>
+</div>
+<div class="step idle">
+<div class="sid">٥.١.٢</div><div class="stitle">شكل أخطاء واحد <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> نفس الشكل في كل الحالات.</div>
+<div class="row"><b>النطاق:</b> 78 مسار</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> كود + رسالة + تفاصيل.</div>
+<div class="row"><b>الاختبار المطلوب:</b> اختبار أخطاء</div>
+<div class="row"><b>المخرَج:</b> عقد أخطاء</div>
+</div>
+<div class="step idle">
+<div class="sid">٥.١.٣</div><div class="stitle">ترقيم صفحات للقراءات الكبيرة <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> لا رد ضخم مرة واحدة.</div>
+<div class="row"><b>النطاق:</b> members، audit، ledger</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> كل قراءة كبيرة ليها حد وصفحة.</div>
+<div class="row"><b>الاختبار المطلوب:</b> اختبار حجم رد</div>
+<div class="row"><b>المخرَج:</b> ترقيم</div>
+</div>
+<div class="mt">٥.٢ · إزالة التكرار</div>
+<div class="step idle">
+<div class="sid">٥.٢.١</div><div class="stitle">كشف المسارات المكررة <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> مسارين لنفس الشغل = خطر.</div>
+<div class="row"><b>النطاق:</b> 78 مسار</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> تقرير مكرر مع القرار.</div>
+<div class="row"><b>الاختبار المطلوب:</b> مراجعة يدوية</div>
+<div class="row"><b>المخرَج:</b> تقرير تكرار</div>
+</div>
+<div class="step idle">
+<div class="sid">٥.٢.٢</div><div class="stitle">توثيق الـ API <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> مرجع لكل مسار.</div>
+<div class="row"><b>النطاق:</b> 78 مسار</div>
+<div class="row"><b>الملفات:</b> docs/API.md</div>
+<div class="row"><b>معيار القبول:</b> كل مسار موثّق بالمدخل والخرج والصلاحية.</div>
+<div class="row"><b>الاختبار المطلوب:</b> مراجعة</div>
+<div class="row"><b>المخرَج:</b> docs/API.md</div>
+</div>
+<h2><span class="code">المرحلة ٦</span> — إعادة بناء الواجهة (UI/UX)</h2>
+<p class="pgoal">واجهة موبايل أولًا، واضحة وسريعة، ومن غير ما نلمس البيانات.</p>
+<div class="mt">٦.١ · نظام التصميم</div>
+<div class="step idle">
+<div class="sid">٦.١.١</div><div class="stitle">الألوان والخطوط والمسافات <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> أسس بصرية ثابتة.</div>
+<div class="row"><b>النطاق:</b> كل الشاشات</div>
+<div class="row"><b>الملفات:</b> public/style.css</div>
+<div class="row"><b>معيار القبول:</b> متغيرات لون وخط ومسافة في مكان واحد.</div>
+<div class="row"><b>الاختبار المطلوب:</b> فحص بصري</div>
+<div class="row"><b>المخرَج:</b> ملف أسس</div>
+</div>
+<div class="step idle">
+<div class="sid">٦.١.٢</div><div class="stitle">مكتبة مكوّنات <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> أزرار، حقول، جداول، بطاقات، تنبيهات.</div>
+<div class="row"><b>النطاق:</b> كل الشاشات</div>
+<div class="row"><b>الملفات:</b> public/</div>
+<div class="row"><b>معيار القبول:</b> كل مكوّن بحالاته: عادي، خطأ، معطّل.</div>
+<div class="row"><b>الاختبار المطلوب:</b> فحص بصري لكل حالة</div>
+<div class="row"><b>المخرَج:</b> مكتبة مكوّنات</div>
+</div>
+<div class="step idle">
+<div class="sid">٦.١.٣</div><div class="stitle">قواعد الموبايل أولًا <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> لمس، أحجام، بلا API حديث.</div>
+<div class="row"><b>النطاق:</b> كل الشاشات</div>
+<div class="row"><b>الملفات:</b> public/</div>
+<div class="row"><b>معيار القبول:</b> بلا closest() ولا drag أتش تي إم إل، وأهداف لمس ≥ 44px.</div>
+<div class="row"><b>الاختبار المطلوب:</b> فحص على جهاز</div>
+<div class="row"><b>المخرَج:</b> قواعد واجهة</div>
+</div>
+<div class="mt">٦.٢ · التنقل والهيكل</div>
+<div class="step idle">
+<div class="sid">٦.٢.١</div><div class="stitle">هيكل تنقل جديد <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> يوصل لأي شاشة في خطوتين.</div>
+<div class="row"><b>النطاق:</b> الواجهة</div>
+<div class="row"><b>الملفات:</b> public/</div>
+<div class="row"><b>معيار القبول:</b> تنقل واضح مع رجوع دايماً.</div>
+<div class="row"><b>الاختبار المطلوب:</b> فحص مسارات التنقل</div>
+<div class="row"><b>المخرَج:</b> خريطة تنقل</div>
+</div>
+<div class="step idle">
+<div class="sid">٦.٢.٢</div><div class="stitle">الشاشة الرئيسية <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> صورة حالة الأسبوع في نظرة.</div>
+<div class="row"><b>النطاق:</b> الواجهة</div>
+<div class="row"><b>الملفات:</b> public/</div>
+<div class="row"><b>معيار القبول:</b> أهم ٥ أرقام + وصول سريع.</div>
+<div class="row"><b>الاختبار المطلوب:</b> فحص بصري</div>
+<div class="row"><b>المخرَج:</b> شاشة رئيسية</div>
+</div>
+<div class="mt">٦.٣ · الشاشات</div>
+<div class="step idle">
+<div class="sid">٦.٣.١</div><div class="stitle">شاشة الأفراد <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> بحث، فلتر، ملف فرد كامل.</div>
+<div class="row"><b>النطاق:</b> members</div>
+<div class="row"><b>الملفات:</b> public/</div>
+<div class="row"><b>معيار القبول:</b> البحث يطلع نتيجة في أقل من ثانية.</div>
+<div class="row"><b>الاختبار المطلوب:</b> فحص يدوي + قياس</div>
+<div class="row"><b>المخرَج:</b> شاشة أفراد</div>
+</div>
+<div class="step idle">
+<div class="sid">٦.٣.٢</div><div class="stitle">شاشة الحضور <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> تسجيل حضور بلمسة.</div>
+<div class="row"><b>النطاق:</b> attendance</div>
+<div class="row"><b>الملفات:</b> public/</div>
+<div class="row"><b>معيار القبول:</b> تسجيل مجموعة كاملة في دقيقة.</div>
+<div class="row"><b>الاختبار المطلوب:</b> فحص على موبايل</div>
+<div class="row"><b>المخرَج:</b> شاشة حضور</div>
+</div>
+<div class="step idle">
+<div class="sid">٦.٣.٣</div><div class="stitle">شاشة الفلوس <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> اشتراك، دفع، متأخرات.</div>
+<div class="row"><b>النطاق:</b> ledger</div>
+<div class="row"><b>الملفات:</b> public/</div>
+<div class="row"><b>معيار القبول:</b> كل عملية لها تأكيد وسجل.</div>
+<div class="row"><b>الاختبار المطلوب:</b> فحص يدوي</div>
+<div class="row"><b>المخرَج:</b> شاشة فلوس</div>
+</div>
+<div class="step idle">
+<div class="sid">٦.٣.٤</div><div class="stitle">شاشة الأنشطة والشارات <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> أنشطة السنة ونتيجة الشارات.</div>
+<div class="row"><b>النطاق:</b> activities، badges</div>
+<div class="row"><b>الملفات:</b> public/</div>
+<div class="row"><b>معيار القبول:</b> كل بند ظاهر بوزنه ودرجته.</div>
+<div class="row"><b>الاختبار المطلوب:</b> فحص يدوي</div>
+<div class="row"><b>المخرَج:</b> شاشتين</div>
+</div>
+<div class="step idle">
+<div class="sid">٦.٣.٥</div><div class="stitle">شاشة المخزن <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> أصناف وعهدة وصرف.</div>
+<div class="row"><b>النطاق:</b> store</div>
+<div class="row"><b>الملفات:</b> public/</div>
+<div class="row"><b>معيار القبول:</b> الصرف بموافقة من الشاشة.</div>
+<div class="row"><b>الاختبار المطلوب:</b> فحص يدوي</div>
+<div class="row"><b>المخرَج:</b> شاشة مخزن</div>
+</div>
+<div class="step idle">
+<div class="sid">٦.٣.٦</div><div class="stitle">شاشات الإدارة والتقارير <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> مستخدمين، صلاحيات، تصدير.</div>
+<div class="row"><b>النطاق:</b> admin</div>
+<div class="row"><b>الملفات:</b> public/</div>
+<div class="row"><b>معيار القبول:</b> كل إدارة ليها شاشة ومراجعة.</div>
+<div class="row"><b>الاختبار المطلوب:</b> فحص يدوي</div>
+<div class="row"><b>المخرَج:</b> شاشات إدارة</div>
+</div>
+<div class="mt">٦.٤ · الوصول والجودة</div>
+<div class="step idle">
+<div class="sid">٦.٤.١</div><div class="stitle">تباين وأحجام <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> مقروء في الشمس وعلى شاشة صغيرة.</div>
+<div class="row"><b>النطاق:</b> كل الشاشات</div>
+<div class="row"><b>الملفات:</b> public/style.css</div>
+<div class="row"><b>معيار القبول:</b> تباين AA على الأقل.</div>
+<div class="row"><b>الاختبار المطلوب:</b> فحص تباين</div>
+<div class="row"><b>المخرَج:</b> تقرير وصول</div>
+</div>
+<div class="step idle">
+<div class="sid">٦.٤.٢</div><div class="stitle">فحص على أجهزة حقيقية <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> مش متصفح واحد بس.</div>
+<div class="row"><b>النطاق:</b> كل الشاشات</div>
+<div class="row"><b>الملفات:</b> —</div>
+<div class="row"><b>معيار القبول:</b> شغّال على أندرويد وiOS.</div>
+<div class="row"><b>الاختبار المطلوب:</b> فحص فعلي</div>
+<div class="row"><b>المخرَج:</b> لقطات + ملاحظات</div>
+</div>
+<h2><span class="code">المرحلة ٧</span> — التقارير والنسخ الاحتياطي</h2>
+<p class="pgoal">الكابتن يطلع تقريره بنفسه، والبيانات ليها نسخة كل يوم.</p>
+<div class="mt">٧.١ · التصدير والتقارير</div>
+<div class="step idle">
+<div class="sid">٧.١.١</div><div class="stitle">تصدير CSV و Word <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> تقرير جاهز للطباعة.</div>
+<div class="row"><b>النطاق:</b> export</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> تصدير مطابق للشاشة.</div>
+<div class="row"><b>الاختبار المطلوب:</b> مطابقة أرقام</div>
+<div class="row"><b>المخرَج:</b> تقارير</div>
+</div>
+<div class="step idle">
+<div class="sid">٧.١.٢</div><div class="stitle">تقرير شهري مجمّع <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> حضور + فلوس + أنشطة في تقرير.</div>
+<div class="row"><b>النطاق:</b> reports</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> التقرير يطلع في أقل من ٣٠ ثانية.</div>
+<div class="row"><b>الاختبار المطلوب:</b> قياس زمن</div>
+<div class="row"><b>المخرَج:</b> تقرير شهري</div>
+</div>
+<div class="mt">٧.٢ · نسخ احتياطي مجاني</div>
+<div class="step idle">
+<div class="sid">٧.٢.١</div><div class="stitle">نسخة يومية <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> بلا تكلفة.</div>
+<div class="row"><b>النطاق:</b> GitHub Actions</div>
+<div class="row"><b>الملفات:</b> .github/workflows/</div>
+<div class="row"><b>معيار القبول:</b> نسخة كل يوم محفوظة ومُتحقّق منها.</div>
+<div class="row"><b>الاختبار المطلوب:</b> تشغيل تجريبي</div>
+<div class="row"><b>المخرَج:</b> workflow</div>
+</div>
+<div class="step idle">
+<div class="sid">٧.٢.٢</div><div class="stitle">استرجاع مجرَّب <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> النسخة تترجع فعلًا.</div>
+<div class="row"><b>النطاق:</b> —</div>
+<div class="row"><b>الملفات:</b> docs/BACKUP.md</div>
+<div class="row"><b>معيار القبول:</b> استرجاع ناجح موثّق.</div>
+<div class="row"><b>الاختبار المطلوب:</b> تدريب استرجاع</div>
+<div class="row"><b>المخرَج:</b> دليل استرجاع</div>
+</div>
+<h2><span class="code">المرحلة ٨</span> — الأداء والموثوقية</h2>
+<p class="pgoal">التطبيق يفتح بسرعة ويقول لنا لو تعب.</p>
+<div class="mt">٨.١ · القياس</div>
+<div class="step idle">
+<div class="sid">٨.١.١</div><div class="stitle">بيسلاين أداء <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> أرقام قبل أي تحسين.</div>
+<div class="row"><b>النطاق:</b> كل الشاشات</div>
+<div class="row"><b>الملفات:</b> docs/perf-baseline.md</div>
+<div class="row"><b>معيار القبول:</b> زمن فتح كل شاشة مسجّل.</div>
+<div class="row"><b>الاختبار المطلوب:</b> قياس ١٠ مرات</div>
+<div class="row"><b>المخرَج:</b> أرقام أداء</div>
+</div>
+<div class="step idle">
+<div class="sid">٨.١.٢</div><div class="stitle">فهارس الاستعلامات الثقيلة <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> أسرع بحث وتقارير.</div>
+<div class="row"><b>النطاق:</b> القاعدة</div>
+<div class="row"><b>الملفات:</b> migrations/</div>
+<div class="row"><b>معيار القبول:</b> كل استعلام ثقيل له فهرس مناسب.</div>
+<div class="row"><b>الاختبار المطلوب:</b> قياس قبل/بعد</div>
+<div class="row"><b>المخرَج:</b> فهارس</div>
+</div>
+<div class="mt">٨.٢ · المراقبة</div>
+<div class="step idle">
+<div class="sid">٨.٢.١</div><div class="stitle">فحص صحة دوري <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> نعرف لو الخدمة وقعت.</div>
+<div class="row"><b>النطاق:</b> health</div>
+<div class="row"><b>الملفات:</b> GitHub Actions</div>
+<div class="row"><b>معيار القبول:</b> تنبيه عند التوقف.</div>
+<div class="row"><b>الاختبار المطلوب:</b> تجربة إيقاف</div>
+<div class="row"><b>المخرَج:</b> مراقبة</div>
+</div>
+<div class="step idle">
+<div class="sid">٨.٢.٢</div><div class="stitle">سجلات أخطاء مفهومة <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> كل خطأ له أثر.</div>
+<div class="row"><b>النطاق:</b> server</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> لا خطأ صامت.</div>
+<div class="row"><b>الاختبار المطلوب:</b> مراجعة سجلات</div>
+<div class="row"><b>المخرَج:</b> نظام سجلات</div>
+</div>
+<h2><span class="code">المرحلة ٩</span> — الإطلاق والتسليم</h2>
+<p class="pgoal">الانتقال للنسخة الحقيقية بخطوة موثّقة وموافقة صريحة.</p>
+<div class="mt">٩.١ · عملية النشر</div>
+<div class="step idle">
+<div class="sid">٩.١.١</div><div class="stitle">بيئة تجريبية منفصلة <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> نشوف التغيير قبل الناس.</div>
+<div class="row"><b>النطاق:</b> staging</div>
+<div class="row"><b>الملفات:</b> —</div>
+<div class="row"><b>معيار القبول:</b> نسخة تجريبية على نفس الكود.</div>
+<div class="row"><b>الاختبار المطلوب:</b> فحص شامل</div>
+<div class="row"><b>المخرَج:</b> بيئة تجريبية</div>
+</div>
+<div class="step idle">
+<div class="sid">٩.١.٢</div><div class="stitle">قائمة نشر <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> كل خطوة قبل/بعد النشر.</div>
+<div class="row"><b>النطاق:</b> deploy</div>
+<div class="row"><b>الملفات:</b> docs/RELEASE.md</div>
+<div class="row"><b>معيار القبول:</b> لا نشر بدون القائمة كاملة.</div>
+<div class="row"><b>الاختبار المطلوب:</b> تجربة نشر</div>
+<div class="row"><b>المخرَج:</b> دليل نشر</div>
+</div>
+<div class="mt">٩.٢ · القبول والتسليم</div>
+<div class="step idle">
+<div class="sid">٩.٢.١</div><div class="stitle">قبول نهائي <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> كل بند في الخطة مقفول بدليل.</div>
+<div class="row"><b>النطاق:</b> كل المراحل</div>
+<div class="row"><b>الملفات:</b> docs/ACCEPTANCE.md</div>
+<div class="row"><b>معيار القبول:</b> لا بند مقفول بغير دليل.</div>
+<div class="row"><b>الاختبار المطلوب:</b> مراجعة أدلة</div>
+<div class="row"><b>المخرَج:</b> محضر قبول</div>
+</div>
+<div class="step idle">
+<div class="sid">٩.٢.٢</div><div class="stitle">دليل استخدام الكابتن <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> الكابتن يدير بنفسه.</div>
+<div class="row"><b>النطاق:</b> —</div>
+<div class="row"><b>الملفات:</b> docs/USER-GUIDE.md</div>
+<div class="row"><b>معيار القبول:</b> دليل مختصر بالصور.</div>
+<div class="row"><b>الاختبار المطلوب:</b> تجربة مع مستخدم</div>
+<div class="row"><b>المخرَج:</b> دليل مستخدم</div>
+</div>
+<div class="step idle">
+<div class="sid">٩.٢.٣</div><div class="stitle">تسليم وصيانة <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="row"><b>الهدف:</b> إيه اللي بعد الإطلاق.</div>
+<div class="row"><b>النطاق:</b> —</div>
+<div class="row"><b>الملفات:</b> docs/</div>
+<div class="row"><b>معيار القبول:</b> خطة صيانة واضحة.</div>
+<div class="row"><b>الاختبار المطلوب:</b> مراجعة</div>
+<div class="row"><b>المخرَج:</b> خطة صيانة</div>
+</div>
+<footer>آخر تحديث: ١٢ ديسمبر ٢٠٢٦ · الخطة ملزمة بالاتفاق قبل التنفيذ · <a href="../">صفحة المتابعة</a></footer>
+</div></body></html>
