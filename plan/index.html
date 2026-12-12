@@ -48,7 +48,7 @@ a{color:#2B41B8}
 <header>
 <div class="wrap" style="padding:0">
 <h1>خطة إعادة بناء برنامج أڤا شنودة</h1>
-<div class="sub">10 مراحل · 28 مجموعة عمل · 75 خطوة — نسخة أولى للاتفاق قبل أي تنفيذ</div>
+<div class="sub">10 مراحل · 28 مجموعة عمل · 76 خطوة — نسخة أولى للاتفاق قبل أي تنفيذ</div>
 </div>
 </header>
 <div class="wrap">
@@ -56,11 +56,11 @@ a{color:#2B41B8}
 <div class="stats">
 <div class="stat"><b>10</b><span>مراحل</span></div>
 <div class="stat"><b>28</b><span>مجموعات</span></div>
-<div class="stat"><b>75</b><span>خطوات</span></div>
-<div class="stat"><b>15</b><span>خلصت</span></div>
+<div class="stat"><b>76</b><span>خطوات</span></div>
+<div class="stat"><b>16</b><span>خلصت</span></div>
 </div>
 <div class="legend">
-<span class="badge b-verified">متأكَّد: 13</span>
+<span class="badge b-verified">متأكَّد: 14</span>
 <span class="badge b-completed">خلص: 2</span>
 <span class="badge b-inprogress">شغّال: 1</span>
 <span class="badge b-notstarted">لم يبدأ: 59</span>
@@ -431,6 +431,16 @@ a{color:#2B41B8}
 <div class="row"><b>معيار القبول:</b> الرصيد = مجموع الحركات دايمًا.</div>
 <div class="row"><b>الاختبار المطلوب:</b> tests/ledger_money.py</div>
 <div class="row"><b>المخرَج:</b> دفتر مقفول</div>
+</div>
+<div class="step done">
+<div class="sid">٤.٣.١.د١٥</div><div class="stitle">الدفعة الإضافية (D-15) <span class="badge b-verified">متأكَّد</span></div>
+<div class="row"><b>الهدف:</b> لما التلاتة أقساط مليانين: تتسجل دفعة إضافية بسبب مكتوب مش رفض ولا قسط رابع.</div>
+<div class="row"><b>النطاق:</b> pay2</div>
+<div class="row"><b>الملفات:</b> src/index.js</div>
+<div class="row"><b>معيار القبول:</b> سبب إلزامي · slot = ٠ · تظهر معلّمة في البيان والتدقيق والخزنة.</div>
+<div class="row"><b>الاختبار المطلوب:</b> tests/d15_extra.py ١٨/١٨ · stage4 ٢٨/٢٨</div>
+<div class="row"><b>المخرَج:</b> مسار دفع مقفول</div>
+<div class="row" style="background:#E4F6EC;border-radius:8px;padding:6px;margin-top:6px"><b>الدليل:</b> d15_extra.py ١٨/١٨ · stage4 ٢٨/٢٨ · عمودين extra وextra_reason في rel_payment · البيان وشاشة الدفعات والخزنة والتدقيق كلهم معلّمين</div>
 </div>
 <div class="step idle">
 <div class="sid">٤.٣.٢</div><div class="stitle">الإعفاء والترحيل <span class="badge b-notstarted">لم يبدأ</span></div>
