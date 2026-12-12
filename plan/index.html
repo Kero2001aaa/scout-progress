@@ -67,7 +67,7 @@ a{color:#2B41B8}
 <span class="badge b-blocked">متعطّل: 0</span>
 <span class="badge b-failed">فشل: 0</span>
 </div></div>
-<div class="card" style="border-right:3px solid #2B41B8"><b>البروتوكول الحاكم:</b> docs/PROTOCOL.md — النسخة الرسمية النصية بتاريخ ١٢ ديسمبر ٢٠٢٦ (١٧٣٠٧ بايت، مطابقة بالبايت للملف الأصلي اللي بعته صاحب المشروع). أي بند في الخطة دي يتقاس بالبروتوكول ده.</div>
+<div class="card" style="border-right:3px solid #2B41B8"><b>البروتوكول الحاكم:</b> docs/PROTOCOL.md — النسخة الرسمية النصية بتاريخ ١٢ ديسمبر ٢٠٢٦ (٣٠٦١٧ بايت: أقسام ١–١٤ = ١٧٣٠٧ بايت مطابقة بالبايت للملف الأصلي + قسم ١٥ «التنفيذ المستمر» = ١٣٣١٠ بايت مضاف بالحرف). أي بند في الخطة دي يتقاس بالبروتوكول ده.</div>
 <div class="card"><b style="font-size:13px">حالة الفحص الحالية (بيسلاين)</b><table>
 <tr><td>تشغيل الخدمة</td><td style='color:#6B7488'>health = 200، النوع tables</td></tr>
 <tr><td>الأفراد في القاعدة</td><td style='color:#6B7488'>2581 (بصمة ثابتة)</td></tr>
@@ -214,7 +214,7 @@ a{color:#2B41B8}
 <div class="row"><b>معيار القبول:</b> أمر واحد يطلع تقرير pass/fail لكل مجموعة.</div>
 <div class="row"><b>الاختبار المطلوب:</b> تشغيل السكربت على كل المجموعات</div>
 <div class="row"><b>المخرَج:</b> تقرير واحد مجمّع</div>
-<div class="row" style="background:#E4F6EC;border-radius:8px;padding:6px;margin-top:6px"><b>الدليل:</b> ٥٥ ملف اختبار على النسخة المرجعية · كلهم ناجحين · صفر فاشل · ١٠٨١ تأكيد ناجح من ١٠٨١ · التشغيل على دفعات مع --resume و --timeout 420</div>
+<div class="row" style="background:#E4F6EC;border-radius:8px;padding:6px;margin-top:6px"><b>الدليل:</b> ٥٥ ملف على النسخة المرجعية: ٥٥ ناجح · ١٠٨١/١٠٨١ تأكيد (full7). بعد إصلاحات ٢.٢.١ بدأ تشغيل جديد full8: ٤٠ ملف خلصوا كلهم ناجحين · ٦٩٨/٦٩٨ تأكيد — واتوقف مؤقتًا لأن حصة قاعدة الاختبار (Neon) خلصت</div>
 </div>
 <div class="step done">
 <div class="sid">١.١.٢</div><div class="stitle">تغطية كل مسار API <span class="badge b-verified">متأكَّد</span></div>
@@ -299,7 +299,7 @@ a{color:#2B41B8}
 <div class="row"><b>معيار القبول:</b> لا إدخال بدون id، ولا تعارض.</div>
 <div class="row"><b>الاختبار المطلوب:</b> فحص تكرارات</div>
 <div class="row"><b>المخرَج:</b> دالة تخصيص واحدة</div>
-<div class="row" style="background:#E4F6EC;border-radius:8px;padding:6px;margin-top:6px"><b>الدليل:</b> القرار مكتوب في docs/DECISION-2.2.1.md (دالة nextId للجداول الساخنة + إعادة محاولة) — التنفيذ بدأ بعد التشغيل الكامل</div>
+<div class="row" style="background:#E4F6EC;border-radius:8px;padding:6px;margin-top:6px"><b>الدليل:</b> الدالة nextId + insertWithNextId + batchRetry · auditInsert وrecordPayment وvoidPayment اتحوّلوا · قفل كتابة في السيرفر + إيصال ذرّي · اختبار التزامن d231_concurrency ٨/٨ · فاضل rel_attendance و rel_cash</div>
 </div>
 <div class="step done">
 <div class="sid">٢.٢.٢</div><div class="stitle">تغطية التدقيق لكل كتابة <span class="badge b-verified">متأكَّد</span></div>
