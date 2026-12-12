@@ -62,8 +62,8 @@ a{color:#2B41B8}
 <div class="legend">
 <span class="badge b-verified">متأكَّد: 22</span>
 <span class="badge b-completed">خلص: 2</span>
-<span class="badge b-inprogress">شغّال: 1</span>
-<span class="badge b-notstarted">لم يبدأ: 51</span>
+<span class="badge b-inprogress">شغّال: 2</span>
+<span class="badge b-notstarted">لم يبدأ: 50</span>
 <span class="badge b-blocked">متعطّل: 0</span>
 <span class="badge b-failed">فشل: 0</span>
 </div></div>
@@ -214,7 +214,7 @@ a{color:#2B41B8}
 <div class="row"><b>معيار القبول:</b> أمر واحد يطلع تقرير pass/fail لكل مجموعة.</div>
 <div class="row"><b>الاختبار المطلوب:</b> تشغيل السكربت على كل المجموعات</div>
 <div class="row"><b>المخرَج:</b> تقرير واحد مجمّع</div>
-<div class="row" style="background:#E4F6EC;border-radius:8px;padding:6px;margin-top:6px"><b>الدليل:</b> 47 ملف · ناجح 31 · فاشل 14 · بلا تأكيد 2 · تأكيدات 682/767 · زمن 60 دقيقة</div>
+<div class="row" style="background:#E4F6EC;border-radius:8px;padding:6px;margin-top:6px"><b>الدليل:</b> 55 ملف اختبار على النسخة المرجعية · ناجح 53 · فاشل stage2b.py · status_switches.py · تأكيدات 1073/1078 · التشغيل على دفعات ٥–٨ ملفات مع --resume (الجلسة أقصاها ٣٥ دقيقة)</div>
 </div>
 <div class="step done">
 <div class="sid">١.١.٢</div><div class="stitle">تغطية كل مسار API <span class="badge b-verified">متأكَّد</span></div>
@@ -234,7 +234,7 @@ a{color:#2B41B8}
 <div class="row"><b>معيار القبول:</b> بصمة البيانات زي ما هي قبل وبعد كل مجموعة.</div>
 <div class="row"><b>الاختبار المطلوب:</b> مقارنة md5</div>
 <div class="row"><b>المخرَج:</b> fingerprint 26063d95… محفوظ</div>
-<div class="row" style="background:#E4F6EC;border-radius:8px;padding:6px;margin-top:6px"><b>الدليل:</b> حارس بصمة البيانات شغال: يوقف التشغيل لو البصمة مختلفة (كود ٤)، ويعلّم أي ملف ساب أثر (كود ٥). المرجع ٢٥٨١ عضو · 1e13447f</div>
+<div class="row" style="background:#E4F6EC;border-radius:8px;padding:6px;margin-top:6px"><b>الدليل:</b> حارس بصمة البيانات شغال: بيوقف التشغيل لو البصمة مختلفة · المرجع ٢٥٨١ صف (٢٥٨٠ نشط) · 1e13447f · النسخة المحفوظة للعزل /tmp/dbsnap/base4 · **فجوة مفتوحة:** البصمة مش بتغطي الحضور (حذف ١٠ صفوف حضور ما غيّرش البصمة)</div>
 </div>
 <div class="mt">١.٢ · بيئة اختبار قابلة للإعادة</div>
 <div class="step done">
@@ -291,14 +291,15 @@ a{color:#2B41B8}
 <div class="row" style="background:#E4F6EC;border-radius:8px;padding:6px;margin-top:6px"><b>الدليل:</b> docs/CONSTRAINTS.md · ٥١ جدول · صفر مفاتيح خارجية قبل الإصلاح · ٢٠ عمود من غير قيد</div>
 </div>
 <div class="mt">٢.٢ · المعرّفات والتدقيق</div>
-<div class="step idle">
-<div class="sid">٢.٢.١</div><div class="stitle">تخصيص id موحّد <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="step prog">
+<div class="sid">٢.٢.١</div><div class="stitle">تخصيص id موحّد <span class="badge b-inprogress">شغّال</span></div>
 <div class="row"><b>الهدف:</b> كل كتابة جديدة تاخد id صح.</div>
 <div class="row"><b>النطاق:</b> كل جداول الإدخال</div>
 <div class="row"><b>الملفات:</b> src/index.js</div>
 <div class="row"><b>معيار القبول:</b> لا إدخال بدون id، ولا تعارض.</div>
 <div class="row"><b>الاختبار المطلوب:</b> فحص تكرارات</div>
 <div class="row"><b>المخرَج:</b> دالة تخصيص واحدة</div>
+<div class="row" style="background:#E4F6EC;border-radius:8px;padding:6px;margin-top:6px"><b>الدليل:</b> القرار مكتوب في docs/DECISION-2.2.1.md (دالة nextId للجداول الساخنة + إعادة محاولة) — التنفيذ بدأ بعد التشغيل الكامل</div>
 </div>
 <div class="step done">
 <div class="sid">٢.٢.٢</div><div class="stitle">تغطية التدقيق لكل كتابة <span class="badge b-verified">متأكَّد</span></div>
@@ -308,7 +309,7 @@ a{color:#2B41B8}
 <div class="row"><b>معيار القبول:</b> كل مسار كتابة يكتب سطر تدقيق.</div>
 <div class="row"><b>الاختبار المطلوب:</b> فحص آلي على المسارات</div>
 <div class="row"><b>المخرَج:</b> تقرير تغطية تدقيق</div>
-<div class="row" style="background:#E4F6EC;border-radius:8px;padding:6px;margin-top:6px"><b>الدليل:</b> docs/AUDIT-COVERAGE.md · ٢٤/٢٤ مسار كتابة فيهم نداء تدقيق (فحص ساكن + تأكيد يدوي للتلاتة الملتبسين)</div>
+<div class="row" style="background:#E4F6EC;border-radius:8px;padding:6px;margin-top:6px"><b>الدليل:</b> تغطية التدقيق ٢٤/٢٤ مسار كتابة (docs/AUDIT-COVERAGE.md) · **فجوة مكتشفة:** ٤ عمليات حسابات من غير سطر تدقيق (تغيير دور · تعديل صلاحيات · إيقاف حساب · إصدار كلمة سر مؤقتة) — stage2b ٤٥/٤</div>
 </div>
 <div class="step done">
 <div class="sid">٢.٢.٣</div><div class="stitle">فحص اليتامى والتكرار <span class="badge b-verified">متأكَّد</span></div>
@@ -318,7 +319,7 @@ a{color:#2B41B8}
 <div class="row"><b>معيار القبول:</b> تقرير أعداد بلا تعديل.</div>
 <div class="row"><b>الاختبار المطلوب:</b> استعلامات فحص</div>
 <div class="row"><b>المخرَج:</b> تقرير نظافة بيانات</div>
-<div class="row" style="background:#E4F6EC;border-radius:8px;padding:6px;margin-top:6px"><b>الدليل:</b> docs/DUPLICATES.md · صفر تكرار في الهوية والإيصالات والحضور · فجوتين مسجلتين للمراجع</div>
+<div class="row" style="background:#E4F6EC;border-radius:8px;padding:6px;margin-top:6px"><b>الدليل:</b> فحص اليتامى والتكرار (docs/ORPHANS.md · docs/DUPLICATES.md) · قرار صاحب المشروع: الفرد 1385 (قيد 277) تكرار واتأرشف بالمسار الرسمي مع صورة الصف كامل (docs/DUPLICATE-1385-ROW.json)</div>
 </div>
 <h2><span class="code">المرحلة ٣</span> — المصادقة والصلاحيات</h2>
 <p class="pgoal">كل واحد يشوف ويعمل اللي مسموح له بس.</p>
