@@ -57,13 +57,13 @@ a{color:#2B41B8}
 <div class="stat"><b>10</b><span>مراحل</span></div>
 <div class="stat"><b>28</b><span>مجموعات</span></div>
 <div class="stat"><b>76</b><span>خطوات</span></div>
-<div class="stat"><b>21</b><span>خلصت</span></div>
+<div class="stat"><b>24</b><span>خلصت</span></div>
 </div>
 <div class="legend">
-<span class="badge b-verified">متأكَّد: 19</span>
+<span class="badge b-verified">متأكَّد: 22</span>
 <span class="badge b-completed">خلص: 2</span>
 <span class="badge b-inprogress">شغّال: 1</span>
-<span class="badge b-notstarted">لم يبدأ: 54</span>
+<span class="badge b-notstarted">لم يبدأ: 51</span>
 <span class="badge b-blocked">متعطّل: 0</span>
 <span class="badge b-failed">فشل: 0</span>
 </div></div>
@@ -280,14 +280,15 @@ a{color:#2B41B8}
 <div class="row"><b>المخرَج:</b> سجل ميجريشن</div>
 <div class="row" style="background:#E4F6EC;border-radius:8px;padding:6px;margin-top:6px"><b>الدليل:</b> docs/MIGRATIONS.md · ٢٠ ميجريشن مرقمين بالتاريخ والكوميت والغرض</div>
 </div>
-<div class="step idle">
-<div class="sid">٢.١.٣</div><div class="stitle">تقرير القيود الناقصة <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="step done">
+<div class="sid">٢.١.٣</div><div class="stitle">تقرير القيود الناقصة <span class="badge b-verified">متأكَّد</span></div>
 <div class="row"><b>الهدف:</b> نعرف العلاقات غير المحمية بقيد.</div>
 <div class="row"><b>النطاق:</b> كل الجداول</div>
 <div class="row"><b>الملفات:</b> docs/</div>
 <div class="row"><b>معيار القبول:</b> تقرير فقط، بدون تعديل.</div>
 <div class="row"><b>الاختبار المطلوب:</b> استعلام قيود</div>
 <div class="row"><b>المخرَج:</b> تقرير فجوات</div>
+<div class="row" style="background:#E4F6EC;border-radius:8px;padding:6px;margin-top:6px"><b>الدليل:</b> docs/CONSTRAINTS.md · ٥١ جدول · صفر مفاتيح خارجية قبل الإصلاح · ٢٠ عمود من غير قيد</div>
 </div>
 <div class="mt">٢.٢ · المعرّفات والتدقيق</div>
 <div class="step idle">
@@ -299,23 +300,25 @@ a{color:#2B41B8}
 <div class="row"><b>الاختبار المطلوب:</b> فحص تكرارات</div>
 <div class="row"><b>المخرَج:</b> دالة تخصيص واحدة</div>
 </div>
-<div class="step idle">
-<div class="sid">٢.٢.٢</div><div class="stitle">تغطية التدقيق لكل كتابة <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="step done">
+<div class="sid">٢.٢.٢</div><div class="stitle">تغطية التدقيق لكل كتابة <span class="badge b-verified">متأكَّد</span></div>
 <div class="row"><b>الهدف:</b> كل تغيير له أثر في audit.</div>
 <div class="row"><b>النطاق:</b> كل مسارات الكتابة</div>
 <div class="row"><b>الملفات:</b> src/index.js</div>
 <div class="row"><b>معيار القبول:</b> كل مسار كتابة يكتب سطر تدقيق.</div>
 <div class="row"><b>الاختبار المطلوب:</b> فحص آلي على المسارات</div>
 <div class="row"><b>المخرَج:</b> تقرير تغطية تدقيق</div>
+<div class="row" style="background:#E4F6EC;border-radius:8px;padding:6px;margin-top:6px"><b>الدليل:</b> docs/AUDIT-COVERAGE.md · ٢٤/٢٤ مسار كتابة فيهم نداء تدقيق (فحص ساكن + تأكيد يدوي للتلاتة الملتبسين)</div>
 </div>
-<div class="step idle">
-<div class="sid">٢.٢.٣</div><div class="stitle">فحص اليتامى والتكرار <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="step done">
+<div class="sid">٢.٢.٣</div><div class="stitle">فحص اليتامى والتكرار <span class="badge b-verified">متأكَّد</span></div>
 <div class="row"><b>الهدف:</b> كشف السجلات المعلّقة.</div>
 <div class="row"><b>النطاق:</b> كل الجداول</div>
 <div class="row"><b>الملفات:</b> docs/</div>
 <div class="row"><b>معيار القبول:</b> تقرير أعداد بلا تعديل.</div>
 <div class="row"><b>الاختبار المطلوب:</b> استعلامات فحص</div>
 <div class="row"><b>المخرَج:</b> تقرير نظافة بيانات</div>
+<div class="row" style="background:#E4F6EC;border-radius:8px;padding:6px;margin-top:6px"><b>الدليل:</b> docs/DUPLICATES.md · صفر تكرار في الهوية والإيصالات والحضور · فجوتين مسجلتين للمراجع</div>
 </div>
 <h2><span class="code">المرحلة ٣</span> — المصادقة والصلاحيات</h2>
 <p class="pgoal">كل واحد يشوف ويعمل اللي مسموح له بس.</p>
