@@ -57,13 +57,13 @@ a{color:#2B41B8}
 <div class="stat"><b>10</b><span>مراحل</span></div>
 <div class="stat"><b>28</b><span>مجموعات</span></div>
 <div class="stat"><b>76</b><span>خطوات</span></div>
-<div class="stat"><b>19</b><span>خلصت</span></div>
+<div class="stat"><b>21</b><span>خلصت</span></div>
 </div>
 <div class="legend">
-<span class="badge b-verified">متأكَّد: 17</span>
+<span class="badge b-verified">متأكَّد: 19</span>
 <span class="badge b-completed">خلص: 2</span>
 <span class="badge b-inprogress">شغّال: 1</span>
-<span class="badge b-notstarted">لم يبدأ: 56</span>
+<span class="badge b-notstarted">لم يبدأ: 54</span>
 <span class="badge b-blocked">متعطّل: 0</span>
 <span class="badge b-failed">فشل: 0</span>
 </div></div>
@@ -260,23 +260,25 @@ a{color:#2B41B8}
 <h2><span class="code">المرحلة ٢</span> — سلامة البيانات والمخطط</h2>
 <p class="pgoal">البيانات الحالية مقدّسة: نحميها بقيود وتدقيق ومخطط مرجعي.</p>
 <div class="mt">٢.١ · مخطط مرجعي واحد</div>
-<div class="step idle">
-<div class="sid">٢.١.١</div><div class="stitle">schema.sql من القاعدة الفعلية <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="step done">
+<div class="sid">٢.١.١</div><div class="stitle">schema.sql من القاعدة الفعلية <span class="badge b-verified">متأكَّد</span></div>
 <div class="row"><b>الهدف:</b> مصدر حقيقة واحد للمخطط.</div>
 <div class="row"><b>النطاق:</b> 51 جدول</div>
 <div class="row"><b>الملفات:</b> docs/schema.sql</div>
 <div class="row"><b>معيار القبول:</b> الملف يعيد بناء القاعدة من الصفر.</div>
 <div class="row"><b>الاختبار المطلوب:</b> بناء قاعدة فاضية من الملف</div>
 <div class="row"><b>المخرَج:</b> schema.sql</div>
+<div class="row" style="background:#E4F6EC;border-radius:8px;padding:6px;margin-top:6px"><b>الدليل:</b> docs/schema-live.sql متولد من القاعدة (٥١ جدول) + ضمان التوليد في scripts/rebuild-test-db.py</div>
 </div>
-<div class="step idle">
-<div class="sid">٢.١.٢</div><div class="stitle">سجل ميجريشن مرقّم <span class="badge b-notstarted">لم يبدأ</span></div>
+<div class="step done">
+<div class="sid">٢.١.٢</div><div class="stitle">سجل ميجريشن مرقّم <span class="badge b-verified">متأكَّد</span></div>
 <div class="row"><b>الهدف:</b> بدل 18 ملف متفرق بلا ترتيب.</div>
 <div class="row"><b>النطاق:</b> 18 ملف</div>
 <div class="row"><b>الملفات:</b> migrations/*.sql</div>
 <div class="row"><b>معيار القبول:</b> ترتيب واضح وكل ملف يتنفّذ مرة واحدة.</div>
 <div class="row"><b>الاختبار المطلوب:</b> تشغيل متسلسل من الصفر</div>
 <div class="row"><b>المخرَج:</b> سجل ميجريشن</div>
+<div class="row" style="background:#E4F6EC;border-radius:8px;padding:6px;margin-top:6px"><b>الدليل:</b> docs/MIGRATIONS.md · ٢٠ ميجريشن مرقمين بالتاريخ والكوميت والغرض</div>
 </div>
 <div class="step idle">
 <div class="sid">٢.١.٣</div><div class="stitle">تقرير القيود الناقصة <span class="badge b-notstarted">لم يبدأ</span></div>
