@@ -53,13 +53,18 @@ h2{font-size:13px;margin:0 0 8px;font-weight:800;color:#141A2E}
     <div class="lbl">نسبة الإنجاز الإجمالية</div>
     <div class="pct" id="pct">—</div>
     <div class="bar"><i id="bar" style="width:0%"></i></div>
-    <div class="lbl" style="margin-top:8px">الطريقة ثابتة: المراحل ١–١٤ وزنها متساوي، ونصيب المرحلة = الخطوات المتحققة ÷ خطواتها</div>
+    <div class="lbl" style="margin-top:8px">النسبة = الخطوات المتحققة من خطة الـ76 ÷ 76 · الخطوة الجزئية مش بتتحسب متحققة</div>
   </div>
 
   <div class="card now" id="now"></div>
 
   <div class="card">
-    <h2>المراحل</h2>
+    <h2>خطة إعادة البناء — 76 خطوة</h2>
+    <div id="rebuild"></div>
+  </div>
+
+  <div class="card">
+    <h2>خريطة الشاشات القديمة (للمرجع)</h2>
     <div id="stages"></div>
   </div>
 
@@ -81,16 +86,42 @@ const AR = {'NOT STARTED':'لم تبدأ','IN PROGRESS':'جارية','BLOCKED':'
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function render(d) {
-  const work = d.stages.filter(s => s.n >= 1 && s.n <= 14);
-  const overall = work.reduce((a, s) => a + (s.total ? Math.min(1, s.done / s.total) : 0), 0) / work.length;
-  const pct = Math.round(overall * 1000) / 10;
+  const rb = d.rebuild || null;
+  let pct;
+  if (rb) {
+    pct = rb.pct;
+  } else {
+    const work = d.stages.filter(s => s.n >= 1 && s.n <= 14);
+    const overall = work.reduce((a, s) => a + (s.total ? Math.min(1, s.done / s.total) : 0), 0) / work.length;
+    pct = Math.round(overall * 1000) / 10;
+  }
   document.getElementById('pct').textContent = pct + '%';
   document.getElementById('bar').style.width = Math.max(1.5, pct) + '%';
 
-  const c = d.current || {};
+  const rbox = document.getElementById('rebuild');
+  if (rbox) {
+    if (!rb) { rbox.innerHTML = '<div class="lbl">مفيش بيانات خطة إعادة البناء بعد.</div>'; }
+    else {
+      rbox.innerHTML =
+        '<div class="lbl" style="margin-bottom:6px">' + rb.verified + ' متحققة · ' + rb.partial + ' جزئية · ' + rb.notstarted + ' لسه — من ' + rb.total + ' خطوة</div>' +
+        '<div class="bar" style="margin-bottom:10px"><i style="width:' + Math.max(1.5, rb.pct) + '%"></i></div>' +
+        (rb.stages || []).map(s => {
+          const p = s.total ? Math.round(s.verified / s.total * 100) : 0;
+          return '<div class="st"><div class="num">' + esc(String(s.name).replace('المرحلة ', '')) + '</div><div style="flex:1;min-width:0">' +
+            '<div class="row" style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">' +
+            '<div class="t">' + esc(s.title) + '</div>' +
+            '<span class="chip ' + (p >= 100 ? 'VERIFIED' : (s.verified + s.partial > 0 ? 'IN' : 'NOT')) + '">' + s.verified + '/' + s.total + '</span></div>' +
+            '<div class="m">' + p + '% متحقق' + (s.partial ? ' · ' + s.partial + ' جزئية' : '') + '</div>' +
+            '</div></div>';
+        }).join('') +
+        (rb.note ? '<div class="lbl" style="margin-top:8px">' + esc(rb.note) + '</div>' : '');
+    }
+  }
+
+  const c = (rb && rb.current) || d.current || {};
   document.getElementById('now').innerHTML =
     '<div class="lbl">شغال دلوقتي</div>' +
-    '<div style="margin-top:4px"><b>المرحلة ' + esc(c.stage) + ' — ' + esc((d.stages.find(s => s.n === c.stage) || {}).title || '') + '</b></div>' +
+    '<div style="margin-top:4px"><b>' + esc(c.title || ('المرحلة ' + c.stage)) + '</b></div>' +
     '<div style="font-size:12.5px;margin-top:6px;line-height:1.5">' + esc(c.task) + '</div>' +
     (c.note ? '<div class="lbl" style="margin-top:6px">' + esc(c.note) + '</div>' : '');
 
