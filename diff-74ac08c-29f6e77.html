@@ -1,0 +1,306 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كل ملف اتغيّر بين scout-app و scout-demo</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;padding:18px;background:#0f1216;color:#e8eaed;font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif}
+h1{font-size:19px;margin:0 0 6px}.sub{color:#9aa4b2;font-size:12.5px;line-height:1.8;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{position:sticky;top:0;background:#1d2530;color:#b8c4d4;padding:8px 6px;text-align:right;border-bottom:1px solid #2a3441;font-size:11.5px}
+td{padding:6px;border-bottom:1px solid #1c242e;vertical-align:top}
+tr:nth-child(even) td{background:#131920}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;display:inline-block;font-size:11.5px;color:#c9d6e6;word-break:break-all}
+.a{color:#3fb950;font-family:ui-monospace,monospace;white-space:nowrap}.d{color:#f85149;font-family:ui-monospace,monospace;white-space:nowrap}
+.g{color:#8b95a5;font-size:11px;white-space:nowrap}
+.p{max-width:430px}
+.sum{background:#151a21;border:1px solid #212a35;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:12.5px;line-height:1.9}
+</style></head><body>
+<h1>كل ملف اتغيّر بين scout-app و scout-demo</h1>
+<div class="sub">من <span class="mono">74ac08c</span> (فرع main · وضع الجداول) إلى <span class="mono">29f6e77</span> (فرع slice2-writes · الحالي الحيّ) — من <span class="mono">git diff --numstat</span> مباشرة.</div>
+<div class="sum"><b>الإجمالي:</b> ٢٨٤ ملف · <span class="a">+24825</span> سطر · <span class="d">−612</span> سطر.<br>
+<b>ملاحظة:</b> أغلب الملفات دي <b>جديدة</b> في الشجرة الجديدة (مفيش مقابل ليها في 74ac08c) لأن النسخة القديمة كانت أبسط بكتير. وملف <span class="mono">src/index.js</span> لوحده فيه +2678/−325 وهو بيحمل كود الشارات والفلوس والصلاحيات مع بعض، فمينفعش يتقسم بالملف.</div>
+<table><thead><tr><th style="width:34%">الملف</th><th style="width:13%">المجموعة</th><th style="width:7%">+</th><th style="width:7%">−</th><th>بيعمل إيه</th></tr></thead><tbody>
+<tr><td class="p"><span class="mono">PROJECT_EXECUTION.md</span></td><td class="g">التوثيق</td><td class="a">+81</td><td class="d">−0</td><td>نقطة استئناف التنفيذ وحالة الشغل</td></tr>
+<tr><td class="p"><span class="mono">docs/API-MONEY.md</span></td><td class="g">التوثيق</td><td class="a">+27</td><td class="d">−0</td><td>مستند: API MONEY</td></tr>
+<tr><td class="p"><span class="mono">docs/API.md</span></td><td class="g">التوثيق</td><td class="a">+96</td><td class="d">−0</td><td>مستند: API</td></tr>
+<tr><td class="p"><span class="mono">docs/AUDIT-COVERAGE.md</span></td><td class="g">التوثيق</td><td class="a">+40</td><td class="d">−0</td><td>مستند: AUDIT COVERAGE</td></tr>
+<tr><td class="p"><span class="mono">docs/CAPTAIN-GUIDE.md</span></td><td class="g">التوثيق</td><td class="a">+59</td><td class="d">−0</td><td>مستند: CAPTAIN GUIDE</td></tr>
+<tr><td class="p"><span class="mono">docs/COMPONENTS.md</span></td><td class="g">التوثيق</td><td class="a">+25</td><td class="d">−0</td><td>مستند: COMPONENTS</td></tr>
+<tr><td class="p"><span class="mono">docs/CONSTRAINTS.md</span></td><td class="g">التوثيق</td><td class="a">+31</td><td class="d">−0</td><td>مستند: CONSTRAINTS</td></tr>
+<tr><td class="p"><span class="mono">docs/COVERAGE-AUTO.md</span></td><td class="g">التوثيق</td><td class="a">+97</td><td class="d">−0</td><td>مستند: COVERAGE AUTO</td></tr>
+<tr><td class="p"><span class="mono">docs/COVERAGE.md</span></td><td class="g">التوثيق</td><td class="a">+112</td><td class="d">−0</td><td>مستند: COVERAGE</td></tr>
+<tr><td class="p"><span class="mono">docs/DECISION-2.2.1.md</span></td><td class="g">التوثيق</td><td class="a">+29</td><td class="d">−0</td><td>مستند: DECISION 2.2.1</td></tr>
+<tr><td class="p"><span class="mono">docs/DELIVERY.md</span></td><td class="g">التوثيق</td><td class="a">+39</td><td class="d">−0</td><td>مستند: DELIVERY</td></tr>
+<tr><td class="p"><span class="mono">docs/DEPLOY-CHECKLIST.md</span></td><td class="g">التوثيق</td><td class="a">+45</td><td class="d">−0</td><td>مستند: DEPLOY CHECKLIST</td></tr>
+<tr><td class="p"><span class="mono">docs/DESIGN-SYSTEM.md</span></td><td class="g">التوثيق</td><td class="a">+94</td><td class="d">−0</td><td>مستند: DESIGN SYSTEM</td></tr>
+<tr><td class="p"><span class="mono">docs/DUPLICATE-1385-ROW.json</span></td><td class="g">التوثيق</td><td class="a">+214</td><td class="d">−0</td><td>مستند: DUPLICATE 1385 ROW.json</td></tr>
+<tr><td class="p"><span class="mono">docs/DUPLICATES.md</span></td><td class="g">التوثيق</td><td class="a">+43</td><td class="d">−0</td><td>مستند: DUPLICATES</td></tr>
+<tr><td class="p"><span class="mono">docs/EXECUTION-LEDGER.md</span></td><td class="g">التوثيق</td><td class="a">+1778</td><td class="d">−0</td><td>مستند: EXECUTION LEDGER</td></tr>
+<tr><td class="p"><span class="mono">docs/FAILURES.md</span></td><td class="g">التوثيق</td><td class="a">+163</td><td class="d">−0</td><td>مستند: FAILURES</td></tr>
+<tr><td class="p"><span class="mono">docs/FINAL-ACCEPTANCE.md</span></td><td class="g">التوثيق</td><td class="a">+75</td><td class="d">−0</td><td>مستند: FINAL ACCEPTANCE</td></tr>
+<tr><td class="p"><span class="mono">docs/FUTURE-ATTENDANCE-10-ROWS.json</span></td><td class="g">التوثيق</td><td class="a">+260</td><td class="d">−0</td><td>مستند: FUTURE ATTENDANCE 10 ROWS.json</td></tr>
+<tr><td class="p"><span class="mono">docs/HANDOFF-TESTING.md</span></td><td class="g">التوثيق</td><td class="a">+24</td><td class="d">−0</td><td>مستند: HANDOFF TESTING</td></tr>
+<tr><td class="p"><span class="mono">docs/HANDOVER.md</span></td><td class="g">التوثيق</td><td class="a">+43</td><td class="d">−0</td><td>مستند: HANDOVER</td></tr>
+<tr><td class="p"><span class="mono">docs/MIGRATIONS.md</span></td><td class="g">التوثيق</td><td class="a">+28</td><td class="d">−0</td><td>مستند: MIGRATIONS</td></tr>
+<tr><td class="p"><span class="mono">docs/NAV-MAP.md</span></td><td class="g">التوثيق</td><td class="a">+38</td><td class="d">−0</td><td>مستند: NAV MAP</td></tr>
+<tr><td class="p"><span class="mono">docs/NOTES-OWNER.md</span></td><td class="g">التوثيق</td><td class="a">+40</td><td class="d">−0</td><td>مستند: NOTES OWNER</td></tr>
+<tr><td class="p"><span class="mono">docs/OPEN-GAPS.md</span></td><td class="g">التوثيق</td><td class="a">+14</td><td class="d">−0</td><td>مستند: OPEN GAPS</td></tr>
+<tr><td class="p"><span class="mono">docs/ORPHANS.md</span></td><td class="g">التوثيق</td><td class="a">+28</td><td class="d">−0</td><td>مستند: ORPHANS</td></tr>
+<tr><td class="p"><span class="mono">docs/PERF-BASELINE.md</span></td><td class="g">التوثيق</td><td class="a">+47</td><td class="d">−0</td><td>مستند: PERF BASELINE</td></tr>
+<tr><td class="p"><span class="mono">docs/PERMISSIONS.md</span></td><td class="g">التوثيق</td><td class="a">+41</td><td class="d">−0</td><td>مستند: PERMISSIONS</td></tr>
+<tr><td class="p"><span class="mono">docs/PLAN-AUDIT.csv</span></td><td class="g">التوثيق</td><td class="a">+77</td><td class="d">−0</td><td>مستند: PLAN AUDIT.csv</td></tr>
+<tr><td class="p"><span class="mono">docs/PLAN-AUDIT.md</span></td><td class="g">التوثيق</td><td class="a">+86</td><td class="d">−0</td><td>مستند: PLAN AUDIT</td></tr>
+<tr><td class="p"><span class="mono">docs/PLAN-SHEETS-PAYLOAD.json</span></td><td class="g">التوثيق</td><td class="a">+738</td><td class="d">−0</td><td>مستند: PLAN SHEETS PAYLOAD.json</td></tr>
+<tr><td class="p"><span class="mono">docs/PLAN-TO-SHEETS.md</span></td><td class="g">التوثيق</td><td class="a">+29</td><td class="d">−0</td><td>مستند: PLAN TO SHEETS</td></tr>
+<tr><td class="p"><span class="mono">docs/PROGRESS-SUMMARY.md</span></td><td class="g">التوثيق</td><td class="a">+45</td><td class="d">−0</td><td>مستند: PROGRESS SUMMARY</td></tr>
+<tr><td class="p"><span class="mono">docs/PROTOCOL-CLEAN.md</span></td><td class="g">التوثيق</td><td class="a">+583</td><td class="d">−0</td><td>مستند: PROTOCOL CLEAN</td></tr>
+<tr><td class="p"><span class="mono">docs/PROTOCOL-v1.md</span></td><td class="g">التوثيق</td><td class="a">+59</td><td class="d">−0</td><td>مستند: PROTOCOL v1</td></tr>
+<tr><td class="p"><span class="mono">docs/PROTOCOL-v1b.md</span></td><td class="g">التوثيق</td><td class="a">+74</td><td class="d">−0</td><td>مستند: PROTOCOL v1b</td></tr>
+<tr><td class="p"><span class="mono">docs/PROTOCOL.md</span></td><td class="g">التوثيق</td><td class="a">+1016</td><td class="d">−0</td><td>مستند: PROTOCOL</td></tr>
+<tr><td class="p"><span class="mono">docs/RESTORE-DRILL.md</span></td><td class="g">التوثيق</td><td class="a">+11</td><td class="d">−0</td><td>مستند: RESTORE DRILL</td></tr>
+<tr><td class="p"><span class="mono">docs/ROUTE-GUARDS.md</span></td><td class="g">التوثيق</td><td class="a">+104</td><td class="d">−0</td><td>مستند: ROUTE GUARDS</td></tr>
+<tr><td class="p"><span class="mono">docs/SCREEN-MAP.md</span></td><td class="g">التوثيق</td><td class="a">+42</td><td class="d">−0</td><td>مستند: SCREEN MAP</td></tr>
+<tr><td class="p"><span class="mono">docs/STORE-CUSTODY-SPEC.md</span></td><td class="g">التوثيق</td><td class="a">+56</td><td class="d">−0</td><td>مستند: STORE CUSTODY SPEC</td></tr>
+<tr><td class="p"><span class="mono">docs/TECH-DEBT.md</span></td><td class="g">التوثيق</td><td class="a">+18</td><td class="d">−0</td><td>مستند: TECH DEBT</td></tr>
+<tr><td class="p"><span class="mono">docs/design-rules.md</span></td><td class="g">التوثيق</td><td class="a">+36</td><td class="d">−0</td><td>مستند: design rules</td></tr>
+<tr><td class="p"><span class="mono">docs/gates/stage5-d006-plan.md</span></td><td class="g">التوثيق</td><td class="a">+66</td><td class="d">−0</td><td>مستند: stage5 d006 plan</td></tr>
+<tr><td class="p"><span class="mono">docs/gates/stage5.md</span></td><td class="g">التوثيق</td><td class="a">+51</td><td class="d">−0</td><td>مستند: stage5</td></tr>
+<tr><td class="p"><span class="mono">docs/gates/stage6.md</span></td><td class="g">التوثيق</td><td class="a">+26</td><td class="d">−0</td><td>مستند: stage6</td></tr>
+<tr><td class="p"><span class="mono">docs/gates/stage7.md</span></td><td class="g">التوثيق</td><td class="a">+23</td><td class="d">−0</td><td>مستند: stage7</td></tr>
+<tr><td class="p"><span class="mono">docs/schema-live.sql</span></td><td class="g">التخزين وقاعدة البيانات</td><td class="a">+616</td><td class="d">−0</td><td>مخطط قاعدة البيانات الكامل (مرجع)</td></tr>
+<tr><td class="p"><span class="mono">migrations-activities.sql</span></td><td class="g">التخزين وقاعدة البيانات</td><td class="a">+71</td><td class="d">−0</td><td>ترحيل قاعدة بيانات: activities</td></tr>
+<tr><td class="p"><span class="mono">migrations-badges.sql</span></td><td class="g">التخزين وقاعدة البيانات</td><td class="a">+44</td><td class="d">−0</td><td>ترحيل قاعدة بيانات: badges</td></tr>
+<tr><td class="p"><span class="mono">migrations-birth-stage.sql</span></td><td class="g">التخزين وقاعدة البيانات</td><td class="a">+5</td><td class="d">−0</td><td>ترحيل قاعدة بيانات: birth-stage</td></tr>
+<tr><td class="p"><span class="mono">migrations-extra-payment.sql</span></td><td class="g">التخزين وقاعدة البيانات</td><td class="a">+3</td><td class="d">−0</td><td>ترحيل قاعدة بيانات: extra-payment</td></tr>
+<tr><td class="p"><span class="mono">migrations-extra-phone-2.sql</span></td><td class="g">التخزين وقاعدة البيانات</td><td class="a">+5</td><td class="d">−0</td><td>ترحيل قاعدة بيانات: extra-phone-2</td></tr>
+<tr><td class="p"><span class="mono">migrations-extra-phone.sql</span></td><td class="g">التخزين وقاعدة البيانات</td><td class="a">+2</td><td class="d">−0</td><td>ترحيل قاعدة بيانات: extra-phone</td></tr>
+<tr><td class="p"><span class="mono">migrations-fee-exempt.sql</span></td><td class="g">التخزين وقاعدة البيانات</td><td class="a">+7</td><td class="d">−0</td><td>ترحيل قاعدة بيانات: fee-exempt</td></tr>
+<tr><td class="p"><span class="mono">migrations-fee-rollover.sql</span></td><td class="g">التخزين وقاعدة البيانات</td><td class="a">+5</td><td class="d">−0</td><td>ترحيل قاعدة بيانات: fee-rollover</td></tr>
+<tr><td class="p"><span class="mono">migrations-fees-model.sql</span></td><td class="g">التخزين وقاعدة البيانات</td><td class="a">+34</td><td class="d">−0</td><td>ترحيل قاعدة بيانات: fees-model</td></tr>
+<tr><td class="p"><span class="mono">migrations-fk-18.sql</span></td><td class="g">التخزين وقاعدة البيانات</td><td class="a">+44</td><td class="d">−0</td><td>ترحيل قاعدة بيانات: fk-18</td></tr>
+<tr><td class="p"><span class="mono">migrations-hobbies.sql</span></td><td class="g">التخزين وقاعدة البيانات</td><td class="a">+2</td><td class="d">−0</td><td>ترحيل قاعدة بيانات: hobbies</td></tr>
+<tr><td class="p"><span class="mono">migrations-indexes.sql</span></td><td class="g">التخزين وقاعدة البيانات</td><td class="a">+13</td><td class="d">−0</td><td>ترحيل قاعدة بيانات: indexes</td></tr>
+<tr><td class="p"><span class="mono">migrations-key-nid.sql</span></td><td class="g">التخزين وقاعدة البيانات</td><td class="a">+11</td><td class="d">−0</td><td>ترحيل قاعدة بيانات: key-nid</td></tr>
+<tr><td class="p"><span class="mono">migrations-members2.sql</span></td><td class="g">التخزين وقاعدة البيانات</td><td class="a">+10</td><td class="d">−0</td><td>ترحيل قاعدة بيانات: members2</td></tr>
+<tr><td class="p"><span class="mono">migrations-phones.sql</span></td><td class="g">التخزين وقاعدة البيانات</td><td class="a">+3</td><td class="d">−0</td><td>ترحيل قاعدة بيانات: phones</td></tr>
+<tr><td class="p"><span class="mono">migrations-stage7.sql</span></td><td class="g">التخزين وقاعدة البيانات</td><td class="a">+6</td><td class="d">−0</td><td>ترحيل قاعدة بيانات: stage7</td></tr>
+<tr><td class="p"><span class="mono">migrations-store.sql</span></td><td class="g">التخزين وقاعدة البيانات</td><td class="a">+4</td><td class="d">−0</td><td>ترحيل قاعدة بيانات: store</td></tr>
+<tr><td class="p"><span class="mono">migrations-store2.sql</span></td><td class="g">التخزين وقاعدة البيانات</td><td class="a">+15</td><td class="d">−0</td><td>ترحيل قاعدة بيانات: store2</td></tr>
+<tr><td class="p"><span class="mono">migrations-store3.sql</span></td><td class="g">التخزين وقاعدة البيانات</td><td class="a">+4</td><td class="d">−0</td><td>ترحيل قاعدة بيانات: store3</td></tr>
+<tr><td class="p"><span class="mono">progress/index.html</span></td><td class="g">ملفات تانية</td><td class="a">+131</td><td class="d">−0</td><td>ملف: index.html</td></tr>
+<tr><td class="p"><span class="mono">progress/progress.json</span></td><td class="g">ملفات تانية</td><td class="a">+1</td><td class="d">−0</td><td>ملف: progress.json</td></tr>
+<tr><td class="p"><span class="mono">public/app-live.js</span></td><td class="g">الشاشات والواجهة</td><td class="a">+253</td><td class="d">−82</td><td>ملف واجهة: app-live.js</td></tr>
+<tr><td class="p"><span class="mono">public/app.js</span></td><td class="g">الشاشات والواجهة</td><td class="a">+92</td><td class="d">−10</td><td>ملف واجهة: app.js</td></tr>
+<tr><td class="p"><span class="mono">public/app/_a.html</span></td><td class="g">الشاشات والواجهة</td><td class="a">+60</td><td class="d">−0</td><td>شاشة/سكربت واجهة: _a.html</td></tr>
+<tr><td class="p"><span class="mono">public/app/_admin.html</span></td><td class="g">الشاشات والواجهة</td><td class="a">+58</td><td class="d">−0</td><td>شاشة/سكربت واجهة: _admin.html</td></tr>
+<tr><td class="p"><span class="mono">public/app/_diag.html</span></td><td class="g">الشاشات والواجهة</td><td class="a">+66</td><td class="d">−0</td><td>شاشة/سكربت واجهة: _diag.html</td></tr>
+<tr><td class="p"><span class="mono">public/app/_f.html</span></td><td class="g">الشاشات والواجهة</td><td class="a">+72</td><td class="d">−0</td><td>شاشة/سكربت واجهة: _f.html</td></tr>
+<tr><td class="p"><span class="mono">public/app/_l.html</span></td><td class="g">الشاشات والواجهة</td><td class="a">+60</td><td class="d">−0</td><td>شاشة/سكربت واجهة: _l.html</td></tr>
+<tr><td class="p"><span class="mono">public/app/_lim.html</span></td><td class="g">الشاشات والواجهة</td><td class="a">+59</td><td class="d">−0</td><td>شاشة/سكربت واجهة: _lim.html</td></tr>
+<tr><td class="p"><span class="mono">public/app/_limited.html</span></td><td class="g">الشاشات والواجهة</td><td class="a">+58</td><td class="d">−0</td><td>شاشة/سكربت واجهة: _limited.html</td></tr>
+<tr><td class="p"><span class="mono">public/app/_p.html</span></td><td class="g">الشاشات والواجهة</td><td class="a">+59</td><td class="d">−0</td><td>شاشة/سكربت واجهة: _p.html</td></tr>
+<tr><td class="p"><span class="mono">public/app/_r.html</span></td><td class="g">الشاشات والواجهة</td><td class="a">+75</td><td class="d">−0</td><td>شاشة/سكربت واجهة: _r.html</td></tr>
+<tr><td class="p"><span class="mono">public/app/_t.html</span></td><td class="g">الشاشات والواجهة</td><td class="a">+75</td><td class="d">−0</td><td>شاشة/سكربت واجهة: _t.html</td></tr>
+<tr><td class="p"><span class="mono">public/app/_v.html</span></td><td class="g">الشاشات والواجهة</td><td class="a">+82</td><td class="d">−0</td><td>شاشة/سكربت واجهة: _v.html</td></tr>
+<tr><td class="p"><span class="mono">public/app/activities.html</span></td><td class="g">الشاشات والواجهة</td><td class="a">+82</td><td class="d">−0</td><td>شاشة/سكربت واجهة: activities.html</td></tr>
+<tr><td class="p"><span class="mono">public/app/activities.js</span></td><td class="g">الشاشات والواجهة</td><td class="a">+432</td><td class="d">−0</td><td>شاشة/سكربت واجهة: activities.js</td></tr>
+<tr><td class="p"><span class="mono">public/app/admin.html</span></td><td class="g">الشاشات والواجهة</td><td class="a">+74</td><td class="d">−0</td><td>شاشة/سكربت واجهة: admin.html</td></tr>
+<tr><td class="p"><span class="mono">public/app/admin.js</span></td><td class="g">الشاشات والواجهة</td><td class="a">+193</td><td class="d">−0</td><td>شاشة/سكربت واجهة: admin.js</td></tr>
+<tr><td class="p"><span class="mono">public/app/app.css</span></td><td class="g">الشاشات والواجهة</td><td class="a">+139</td><td class="d">−0</td><td>شاشة/سكربت واجهة: app.css</td></tr>
+<tr><td class="p"><span class="mono">public/app/att.js</span></td><td class="g">الشاشات والواجهة</td><td class="a">+233</td><td class="d">−0</td><td>شاشة/سكربت واجهة: att.js</td></tr>
+<tr><td class="p"><span class="mono">public/app/attendance.html</span></td><td class="g">الشاشات والواجهة</td><td class="a">+64</td><td class="d">−0</td><td>شاشة/سكربت واجهة: attendance.html</td></tr>
+<tr><td class="p"><span class="mono">public/app/camp.html</span></td><td class="g">الشاشات والواجهة</td><td class="a">+55</td><td class="d">−0</td><td>شاشة/سكربت واجهة: camp.html</td></tr>
+<tr><td class="p"><span class="mono">public/app/camp.js</span></td><td class="g">الشاشات والواجهة</td><td class="a">+171</td><td class="d">−0</td><td>شاشة/سكربت واجهة: camp.js</td></tr>
+<tr><td class="p"><span class="mono">public/app/index.html</span></td><td class="g">الشاشات والواجهة</td><td class="a">+58</td><td class="d">−0</td><td>شاشة/سكربت واجهة: index.html</td></tr>
+<tr><td class="p"><span class="mono">public/app/members.js</span></td><td class="g">الشاشات والواجهة</td><td class="a">+541</td><td class="d">−0</td><td>شاشة/سكربت واجهة: members.js</td></tr>
+<tr><td class="p"><span class="mono">public/app/money.html</span></td><td class="g">الشاشات والواجهة</td><td class="a">+78</td><td class="d">−0</td><td>شاشة/سكربت واجهة: money.html</td></tr>
+<tr><td class="p"><span class="mono">public/app/money.js</span></td><td class="g">الشاشات والواجهة</td><td class="a">+237</td><td class="d">−0</td><td>شاشة/سكربت واجهة: money.js</td></tr>
+<tr><td class="p"><span class="mono">public/app/positions.html</span></td><td class="g">الشاشات والواجهة</td><td class="a">+56</td><td class="d">−0</td><td>شاشة/سكربت واجهة: positions.html</td></tr>
+<tr><td class="p"><span class="mono">public/app/positions.js</span></td><td class="g">الشاشات والواجهة</td><td class="a">+206</td><td class="d">−0</td><td>شاشة/سكربت واجهة: positions.js</td></tr>
+<tr><td class="p"><span class="mono">public/app/store.html</span></td><td class="g">الشاشات والواجهة</td><td class="a">+69</td><td class="d">−0</td><td>شاشة/سكربت واجهة: store.html</td></tr>
+<tr><td class="p"><span class="mono">public/app/store.js</span></td><td class="g">الشاشات والواجهة</td><td class="a">+319</td><td class="d">−0</td><td>شاشة/سكربت واجهة: store.js</td></tr>
+<tr><td class="p"><span class="mono">public/app/structure.html</span></td><td class="g">الشاشات والواجهة</td><td class="a">+56</td><td class="d">−0</td><td>شاشة/سكربت واجهة: structure.html</td></tr>
+<tr><td class="p"><span class="mono">public/app/structure.js</span></td><td class="g">الشاشات والواجهة</td><td class="a">+265</td><td class="d">−0</td><td>شاشة/سكربت واجهة: structure.js</td></tr>
+<tr><td class="p"><span class="mono">public/index.html</span></td><td class="g">الشاشات والواجهة</td><td class="a">+2</td><td class="d">−2</td><td>ملف واجهة: index.html</td></tr>
+<tr><td class="p"><span class="mono">public/layers-app.js</span></td><td class="g">الشاشات والواجهة</td><td class="a">+683</td><td class="d">−49</td><td>ملف واجهة: layers-app.js</td></tr>
+<tr><td class="p"><span class="mono">public/screens.js</span></td><td class="g">الشاشات والواجهة</td><td class="a">+1</td><td class="d">−1</td><td>ملف واجهة: screens.js</td></tr>
+<tr><td class="p"><span class="mono">public/screens2.js</span></td><td class="g">الشاشات والواجهة</td><td class="a">+227</td><td class="d">−23</td><td>ملف واجهة: screens2.js</td></tr>
+<tr><td class="p"><span class="mono">public/style.css</span></td><td class="g">الشاشات والواجهة</td><td class="a">+48</td><td class="d">−0</td><td>ملف واجهة: style.css</td></tr>
+<tr><td class="p"><span class="mono">scripts/__pycache__/db-snapshot.cpython-310.pyc</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+—</td><td class="d">−—</td><td>سكربت تشغيل/فحص: db-snapshot.cpython-310c</td></tr>
+<tr><td class="p"><span class="mono">scripts/__pycache__/local-test-db.cpython-310.pyc</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+—</td><td class="d">−—</td><td>سكربت تشغيل/فحص: local-test-db.cpython-310c</td></tr>
+<tr><td class="p"><span class="mono">scripts/__pycache__/profile-accept.cpython-310.pyc</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+—</td><td class="d">−—</td><td>سكربت تشغيل/فحص: profile-accept.cpython-310c</td></tr>
+<tr><td class="p"><span class="mono">scripts/__pycache__/review-package.cpython-310.pyc</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+—</td><td class="d">−—</td><td>سكربت تشغيل/فحص: review-package.cpython-310c</td></tr>
+<tr><td class="p"><span class="mono">scripts/__pycache__/run-tests.cpython-310.pyc</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+—</td><td class="d">−—</td><td>سكربت تشغيل/فحص: run-tests.cpython-310c</td></tr>
+<tr><td class="p"><span class="mono">scripts/act-dash-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+88</td><td class="d">−0</td><td>سكربت تشغيل/فحص: act-dash-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/activities-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+221</td><td class="d">−0</td><td>سكربت تشغيل/فحص: activities-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/admin-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+92</td><td class="d">−0</td><td>سكربت تشغيل/فحص: admin-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/api-docs.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+58</td><td class="d">−0</td><td>سكربت تشغيل/فحص: api-docs</td></tr>
+<tr><td class="p"><span class="mono">scripts/att-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+180</td><td class="d">−0</td><td>سكربت تشغيل/فحص: att-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/att-report-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+90</td><td class="d">−0</td><td>سكربت تشغيل/فحص: att-report-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/audit-coverage.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+89</td><td class="d">−0</td><td>سكربت تشغيل/فحص: audit-coverage</td></tr>
+<tr><td class="p"><span class="mono">scripts/backup-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+175</td><td class="d">−0</td><td>سكربت تشغيل/فحص: backup-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/backup-unit.mjs</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+71</td><td class="d">−0</td><td>سكربت تشغيل/فحص: backup-unit</td></tr>
+<tr><td class="p"><span class="mono">scripts/badge-result-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+99</td><td class="d">−0</td><td>سكربت تشغيل/فحص: badge-result-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/camp-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+187</td><td class="d">−0</td><td>سكربت تشغيل/فحص: camp-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/constraints-report.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+81</td><td class="d">−0</td><td>سكربت تشغيل/فحص: constraints-report</td></tr>
+<tr><td class="p"><span class="mono">scripts/coverage-map.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+56</td><td class="d">−0</td><td>سكربت تشغيل/فحص: coverage-map</td></tr>
+<tr><td class="p"><span class="mono">scripts/data-integrity-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+102</td><td class="d">−0</td><td>سكربت تشغيل/فحص: data-integrity-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/db-snapshot.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+174</td><td class="d">−0</td><td>سكربت تشغيل/فحص: db-snapshot</td></tr>
+<tr><td class="p"><span class="mono">scripts/deploy-check.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+54</td><td class="d">−0</td><td>سكربت تشغيل/فحص: deploy-check</td></tr>
+<tr><td class="p"><span class="mono">scripts/dup-routes.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+84</td><td class="d">−0</td><td>سكربت تشغيل/فحص: dup-routes</td></tr>
+<tr><td class="p"><span class="mono">scripts/duplicates-scan.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+48</td><td class="d">−0</td><td>سكربت تشغيل/فحص: duplicates-scan</td></tr>
+<tr><td class="p"><span class="mono">scripts/editreq-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+159</td><td class="d">−0</td><td>سكربت تشغيل/فحص: editreq-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/errors-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+73</td><td class="d">−0</td><td>سكربت تشغيل/فحص: errors-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/errors-unit.mjs</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+35</td><td class="d">−0</td><td>سكربت تشغيل/فحص: errors-unit</td></tr>
+<tr><td class="p"><span class="mono">scripts/export-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+112</td><td class="d">−0</td><td>سكربت تشغيل/فحص: export-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/final-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+117</td><td class="d">−0</td><td>سكربت تشغيل/فحص: final-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/fingerprint-baseline.json</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+5</td><td class="d">−0</td><td>سكربت تشغيل/فحص: fingerprint-baseline.json</td></tr>
+<tr><td class="p"><span class="mono">scripts/fixture-db.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+94</td><td class="d">−0</td><td>سكربت تشغيل/فحص: fixture-db</td></tr>
+<tr><td class="p"><span class="mono">scripts/g2-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+69</td><td class="d">−0</td><td>سكربت تشغيل/فحص: g2-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/g9-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+134</td><td class="d">−0</td><td>سكربت تشغيل/فحص: g9-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/guide-check.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+45</td><td class="d">−0</td><td>سكربت تشغيل/فحص: guide-check</td></tr>
+<tr><td class="p"><span class="mono">scripts/handover-check.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+41</td><td class="d">−0</td><td>سكربت تشغيل/فحص: handover-check</td></tr>
+<tr><td class="p"><span class="mono">scripts/health-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+87</td><td class="d">−0</td><td>سكربت تشغيل/فحص: health-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/import_kero_data.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+116</td><td class="d">−0</td><td>سكربت تشغيل/فحص: import kero data</td></tr>
+<tr><td class="p"><span class="mono">scripts/import_template.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+125</td><td class="d">−0</td><td>سكربت تشغيل/فحص: import template</td></tr>
+<tr><td class="p"><span class="mono">scripts/inventory-check.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+51</td><td class="d">−0</td><td>سكربت تشغيل/فحص: inventory-check</td></tr>
+<tr><td class="p"><span class="mono">scripts/local-test-db.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+146</td><td class="d">−0</td><td>سكربت تشغيل/فحص: local-test-db</td></tr>
+<tr><td class="p"><span class="mono">scripts/lockout-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+82</td><td class="d">−0</td><td>سكربت تشغيل/فحص: lockout-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/migrations-ledger.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+48</td><td class="d">−0</td><td>سكربت تشغيل/فحص: migrations-ledger</td></tr>
+<tr><td class="p"><span class="mono">scripts/money-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+144</td><td class="d">−0</td><td>سكربت تشغيل/فحص: money-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/monthly-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+118</td><td class="d">−0</td><td>سكربت تشغيل/فحص: monthly-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/nav-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+71</td><td class="d">−0</td><td>سكربت تشغيل/فحص: nav-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/orphan-scan.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+85</td><td class="d">−0</td><td>سكربت تشغيل/فحص: orphan-scan</td></tr>
+<tr><td class="p"><span class="mono">scripts/pagination-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+62</td><td class="d">−0</td><td>سكربت تشغيل/فحص: pagination-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/perf-baseline.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+102</td><td class="d">−0</td><td>سكربت تشغيل/فحص: perf-baseline</td></tr>
+<tr><td class="p"><span class="mono">scripts/positions-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+153</td><td class="d">−0</td><td>سكربت تشغيل/فحص: positions-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/profile-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+166</td><td class="d">−0</td><td>سكربت تشغيل/فحص: profile-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/protect-routes.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+99</td><td class="d">−0</td><td>سكربت تشغيل/فحص: protect-routes</td></tr>
+<tr><td class="p"><span class="mono">scripts/rebuild-test-db.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+189</td><td class="d">−0</td><td>سكربت تشغيل/فحص: rebuild-test-db</td></tr>
+<tr><td class="p"><span class="mono">scripts/reset-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+94</td><td class="d">−0</td><td>سكربت تشغيل/فحص: reset-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/restore-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+134</td><td class="d">−0</td><td>سكربت تشغيل/فحص: restore-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/restore-drill.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+109</td><td class="d">−0</td><td>سكربت تشغيل/فحص: restore-drill</td></tr>
+<tr><td class="p"><span class="mono">scripts/results-to-ledger.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+44</td><td class="d">−0</td><td>سكربت تشغيل/فحص: results-to-ledger</td></tr>
+<tr><td class="p"><span class="mono">scripts/review-package.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+137</td><td class="d">−0</td><td>سكربت تشغيل/فحص: review-package</td></tr>
+<tr><td class="p"><span class="mono">scripts/run-tests.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+467</td><td class="d">−0</td><td>سكربت تشغيل/فحص: run-tests</td></tr>
+<tr><td class="p"><span class="mono">scripts/session-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+72</td><td class="d">−0</td><td>سكربت تشغيل/فحص: session-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/store-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+183</td><td class="d">−0</td><td>سكربت تشغيل/فحص: store-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/store-approvals-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+107</td><td class="d">−0</td><td>سكربت تشغيل/فحص: store-approvals-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/structure-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+147</td><td class="d">−0</td><td>سكربت تشغيل/فحص: structure-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/tech-debt-check.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+44</td><td class="d">−0</td><td>سكربت تشغيل/فحص: tech-debt-check</td></tr>
+<tr><td class="p"><span class="mono">scripts/uikit-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+76</td><td class="d">−0</td><td>سكربت تشغيل/فحص: uikit-accept</td></tr>
+<tr><td class="p"><span class="mono">scripts/validation-accept.py</span></td><td class="g">سكربتات تشغيل وفحص</td><td class="a">+75</td><td class="d">−0</td><td>سكربت تشغيل/فحص: validation-accept</td></tr>
+<tr><td class="p"><span class="mono">server.js</span></td><td class="g">السيرفر والـAPI</td><td class="a">+49</td><td class="d">−3</td><td>تشغيل السيرفر على Node ووصلة قاعدة البيانات</td></tr>
+<tr><td class="p"><span class="mono">src/index.js</span></td><td class="g">السيرفر والـAPI</td><td class="a">+2678</td><td class="d">−325</td><td>السيرفر كله: المسارات والصلاحيات والحسابات (ملف واحد)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/_ledger_common.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/act_modules.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/act_modules_cycle.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/activity_entity.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/ar_norm.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/archtest.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/atomic.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/atomic2.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/attendance_invariants.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/badges_engine.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/camp_custody.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/d15_extra.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/d18_unknown_role.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/d20_destructive.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/d20_routes2.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/d20_routes3.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/d231_concurrency.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/d25_move.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/d26_wa.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/fee_exempt.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/fee_rollover.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/ledger_invariants.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/ledger_money.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/metatest.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/s10a.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/s10c.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/s7a.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/s7b.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/s7c.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/s7d.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/s8a.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/s8c.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/s8d.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/s9a.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/s9b.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/s9c.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/s9d.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/stage1.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/stage1b.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/stage2.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/stage2a1.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/stage2a2.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/stage2b.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/stage2b2.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/stage2c.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/stage2d.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/stage3.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/stage3b.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/stage4.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/stage4b.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/stage5.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/stage5b.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/stage5c.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/stage6.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/status_switches.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/store_custody.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/__pycache__/temptest.cpython-310.pyc</span></td><td class="g">الاختبارات</td><td class="a">+—</td><td class="d">−—</td><td>ملف مترجم من اختبار (مش مصدر)</td></tr>
+<tr><td class="p"><span class="mono">tests/_ledger_common.py</span></td><td class="g">الاختبارات</td><td class="a">+36</td><td class="d">−0</td><td>اختبار آلي:  ledger common</td></tr>
+<tr><td class="p"><span class="mono">tests/act_modules.py</span></td><td class="g">الاختبارات</td><td class="a">+112</td><td class="d">−0</td><td>اختبار آلي: act modules</td></tr>
+<tr><td class="p"><span class="mono">tests/act_modules_cycle.py</span></td><td class="g">الاختبارات</td><td class="a">+65</td><td class="d">−0</td><td>اختبار آلي: act modules cycle</td></tr>
+<tr><td class="p"><span class="mono">tests/activity_entity.py</span></td><td class="g">الاختبارات</td><td class="a">+96</td><td class="d">−0</td><td>اختبار آلي: activity entity</td></tr>
+<tr><td class="p"><span class="mono">tests/ar_norm.py</span></td><td class="g">الاختبارات</td><td class="a">+95</td><td class="d">−0</td><td>اختبار آلي: ar norm</td></tr>
+<tr><td class="p"><span class="mono">tests/archtest.py</span></td><td class="g">الاختبارات</td><td class="a">+1</td><td class="d">−1</td><td>اختبار آلي: archtest</td></tr>
+<tr><td class="p"><span class="mono">tests/atomic.py</span></td><td class="g">الاختبارات</td><td class="a">+1</td><td class="d">−1</td><td>اختبار آلي: atomic</td></tr>
+<tr><td class="p"><span class="mono">tests/atomic2.py</span></td><td class="g">الاختبارات</td><td class="a">+6</td><td class="d">−1</td><td>اختبار آلي: atomic2</td></tr>
+<tr><td class="p"><span class="mono">tests/attendance_invariants.py</span></td><td class="g">الاختبارات</td><td class="a">+127</td><td class="d">−0</td><td>اختبار آلي: attendance invariants</td></tr>
+<tr><td class="p"><span class="mono">tests/badge_snapshot.py</span></td><td class="g">الاختبارات</td><td class="a">+78</td><td class="d">−0</td><td>اختبار آلي: badge snapshot</td></tr>
+<tr><td class="p"><span class="mono">tests/badges_engine.py</span></td><td class="g">الاختبارات</td><td class="a">+110</td><td class="d">−0</td><td>اختبار آلي: badges engine</td></tr>
+<tr><td class="p"><span class="mono">tests/camp_custody.py</span></td><td class="g">الاختبارات</td><td class="a">+102</td><td class="d">−0</td><td>اختبار آلي: camp custody</td></tr>
+<tr><td class="p"><span class="mono">tests/d15_extra.py</span></td><td class="g">الاختبارات</td><td class="a">+116</td><td class="d">−0</td><td>اختبار آلي: d15 extra</td></tr>
+<tr><td class="p"><span class="mono">tests/d18_unknown_role.py</span></td><td class="g">الاختبارات</td><td class="a">+90</td><td class="d">−0</td><td>اختبار آلي: d18 unknown role</td></tr>
+<tr><td class="p"><span class="mono">tests/d20_destructive.py</span></td><td class="g">الاختبارات</td><td class="a">+171</td><td class="d">−0</td><td>اختبار آلي: d20 destructive</td></tr>
+<tr><td class="p"><span class="mono">tests/d20_routes2.py</span></td><td class="g">الاختبارات</td><td class="a">+79</td><td class="d">−0</td><td>اختبار آلي: d20 routes2</td></tr>
+<tr><td class="p"><span class="mono">tests/d20_routes3.py</span></td><td class="g">الاختبارات</td><td class="a">+78</td><td class="d">−0</td><td>اختبار آلي: d20 routes3</td></tr>
+<tr><td class="p"><span class="mono">tests/d231_concurrency.py</span></td><td class="g">الاختبارات</td><td class="a">+66</td><td class="d">−0</td><td>اختبار آلي: d231 concurrency</td></tr>
+<tr><td class="p"><span class="mono">tests/d25_move.py</span></td><td class="g">الاختبارات</td><td class="a">+107</td><td class="d">−0</td><td>اختبار آلي: d25 move</td></tr>
+<tr><td class="p"><span class="mono">tests/d26_wa.py</span></td><td class="g">الاختبارات</td><td class="a">+98</td><td class="d">−0</td><td>اختبار آلي: d26 wa</td></tr>
+<tr><td class="p"><span class="mono">tests/fee_exempt.py</span></td><td class="g">الاختبارات</td><td class="a">+68</td><td class="d">−0</td><td>اختبار آلي: fee exempt</td></tr>
+<tr><td class="p"><span class="mono">tests/fee_rollover.py</span></td><td class="g">الاختبارات</td><td class="a">+58</td><td class="d">−0</td><td>اختبار آلي: fee rollover</td></tr>
+<tr><td class="p"><span class="mono">tests/ledger_invariants.py</span></td><td class="g">الاختبارات</td><td class="a">+168</td><td class="d">−0</td><td>اختبار آلي: ledger invariants</td></tr>
+<tr><td class="p"><span class="mono">tests/ledger_money.py</span></td><td class="g">الاختبارات</td><td class="a">+88</td><td class="d">−0</td><td>اختبار آلي: ledger money</td></tr>
+<tr><td class="p"><span class="mono">tests/metatest.py</span></td><td class="g">الاختبارات</td><td class="a">+5</td><td class="d">−5</td><td>اختبار آلي: metatest</td></tr>
+<tr><td class="p"><span class="mono">tests/s10a.py</span></td><td class="g">الاختبارات</td><td class="a">+5</td><td class="d">−5</td><td>اختبار آلي: s10a</td></tr>
+<tr><td class="p"><span class="mono">tests/s10c.py</span></td><td class="g">الاختبارات</td><td class="a">+29</td><td class="d">−4</td><td>اختبار آلي: s10c</td></tr>
+<tr><td class="p"><span class="mono">tests/s7a.py</span></td><td class="g">الاختبارات</td><td class="a">+4</td><td class="d">−2</td><td>اختبار آلي: s7a</td></tr>
+<tr><td class="p"><span class="mono">tests/s7b.py</span></td><td class="g">الاختبارات</td><td class="a">+1</td><td class="d">−1</td><td>اختبار آلي: s7b</td></tr>
+<tr><td class="p"><span class="mono">tests/s7c.py</span></td><td class="g">الاختبارات</td><td class="a">+4</td><td class="d">−3</td><td>اختبار آلي: s7c</td></tr>
+<tr><td class="p"><span class="mono">tests/s8a.py</span></td><td class="g">الاختبارات</td><td class="a">+1</td><td class="d">−1</td><td>اختبار آلي: s8a</td></tr>
+<tr><td class="p"><span class="mono">tests/s8c.py</span></td><td class="g">الاختبارات</td><td class="a">+1</td><td class="d">−1</td><td>اختبار آلي: s8c</td></tr>
+<tr><td class="p"><span class="mono">tests/s8d.py</span></td><td class="g">الاختبارات</td><td class="a">+1</td><td class="d">−1</td><td>اختبار آلي: s8d</td></tr>
+<tr><td class="p"><span class="mono">tests/s9a.py</span></td><td class="g">الاختبارات</td><td class="a">+1</td><td class="d">−1</td><td>اختبار آلي: s9a</td></tr>
+<tr><td class="p"><span class="mono">tests/stage1.py</span></td><td class="g">الاختبارات</td><td class="a">+50</td><td class="d">−23</td><td>اختبار آلي: stage1</td></tr>
+<tr><td class="p"><span class="mono">tests/stage1b.py</span></td><td class="g">الاختبارات</td><td class="a">+64</td><td class="d">−33</td><td>اختبار آلي: stage1b</td></tr>
+<tr><td class="p"><span class="mono">tests/stage2.py</span></td><td class="g">الاختبارات</td><td class="a">+1</td><td class="d">−1</td><td>اختبار آلي: stage2</td></tr>
+<tr><td class="p"><span class="mono">tests/stage2a1.py</span></td><td class="g">الاختبارات</td><td class="a">+1</td><td class="d">−1</td><td>اختبار آلي: stage2a1</td></tr>
+<tr><td class="p"><span class="mono">tests/stage2a2.py</span></td><td class="g">الاختبارات</td><td class="a">+1</td><td class="d">−1</td><td>اختبار آلي: stage2a2</td></tr>
+<tr><td class="p"><span class="mono">tests/stage2b.py</span></td><td class="g">الاختبارات</td><td class="a">+26</td><td class="d">−5</td><td>اختبار آلي: stage2b</td></tr>
+<tr><td class="p"><span class="mono">tests/stage2b2.py</span></td><td class="g">الاختبارات</td><td class="a">+1</td><td class="d">−1</td><td>اختبار آلي: stage2b2</td></tr>
+<tr><td class="p"><span class="mono">tests/stage2c.py</span></td><td class="g">الاختبارات</td><td class="a">+32</td><td class="d">−4</td><td>اختبار آلي: stage2c</td></tr>
+<tr><td class="p"><span class="mono">tests/stage2d.py</span></td><td class="g">الاختبارات</td><td class="a">+1</td><td class="d">−1</td><td>اختبار آلي: stage2d</td></tr>
+<tr><td class="p"><span class="mono">tests/stage3.py</span></td><td class="g">الاختبارات</td><td class="a">+10</td><td class="d">−4</td><td>اختبار آلي: stage3</td></tr>
+<tr><td class="p"><span class="mono">tests/stage3b.py</span></td><td class="g">الاختبارات</td><td class="a">+1</td><td class="d">−1</td><td>اختبار آلي: stage3b</td></tr>
+<tr><td class="p"><span class="mono">tests/stage4.py</span></td><td class="g">الاختبارات</td><td class="a">+16</td><td class="d">−6</td><td>اختبار آلي: stage4</td></tr>
+<tr><td class="p"><span class="mono">tests/stage4b.py</span></td><td class="g">الاختبارات</td><td class="a">+1</td><td class="d">−1</td><td>اختبار آلي: stage4b</td></tr>
+<tr><td class="p"><span class="mono">tests/stage5.py</span></td><td class="g">الاختبارات</td><td class="a">+1</td><td class="d">−1</td><td>اختبار آلي: stage5</td></tr>
+<tr><td class="p"><span class="mono">tests/stage5b.py</span></td><td class="g">الاختبارات</td><td class="a">+1</td><td class="d">−1</td><td>اختبار آلي: stage5b</td></tr>
+<tr><td class="p"><span class="mono">tests/stage5c.py</span></td><td class="g">الاختبارات</td><td class="a">+1</td><td class="d">−1</td><td>اختبار آلي: stage5c</td></tr>
+<tr><td class="p"><span class="mono">tests/stage6.py</span></td><td class="g">الاختبارات</td><td class="a">+5</td><td class="d">−5</td><td>اختبار آلي: stage6</td></tr>
+<tr><td class="p"><span class="mono">tests/status_switches.py</span></td><td class="g">الاختبارات</td><td class="a">+114</td><td class="d">−0</td><td>اختبار آلي: status switches</td></tr>
+<tr><td class="p"><span class="mono">tests/store_custody.py</span></td><td class="g">الاختبارات</td><td class="a">+138</td><td class="d">−0</td><td>اختبار آلي: store custody</td></tr>
+<tr><td class="p"><span class="mono">tests/temptest.py</span></td><td class="g">الاختبارات</td><td class="a">+50</td><td class="d">−0</td><td>اختبار آلي: temptest</td></tr>
+<tr><td class="p"><span class="mono">wrangler.toml</span></td><td class="g">السيرفر والـAPI</td><td class="a">+4</td><td class="d">−0</td><td>إعداد النشر على Cloudflare Worker</td></tr>
+</tbody></table></body></html>
